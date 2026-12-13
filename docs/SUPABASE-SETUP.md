@@ -10,13 +10,15 @@ Waktu yang dibutuhkan kira-kira 15–30 menit. Anda memerlukan akun
 
 ## Bagaimana mode aplikasi ditentukan
 
-| Keadaan `.env.local` | Mode | Tanda di aplikasi |
-|---|---|---|
-| `VITE_SUPABASE_URL` atau `VITE_SUPABASE_ANON_KEY` kosong | Mode Demo (data contoh di peramban) | Banner kuning **Mode Demo** |
-| Keduanya terisi | Mode Supabase | Banner hijau **Terhubung Supabase** |
+| Keadaan `.env.local` | Mode |
+|---|---|
+| `VITE_SUPABASE_URL` atau `VITE_SUPABASE_ANON_KEY` kosong | Mode Demo (data contoh di peramban) |
+| Keduanya terisi | Mode Supabase |
 
-Akun demo (`admin@thriftloop.id` / `admin123`) hanya berlaku di Mode Demo.
-Di Mode Supabase Anda login dengan akun yang dibuat di dashboard Supabase.
+Mode tidak diumumkan di tampilan aplikasi. Akun demo
+(`admin@thriftloop.id` / `admin123`) hanya berlaku di Mode Demo dan tidak
+ditampilkan di halaman login. Di Mode Supabase Anda login dengan akun yang
+dibuat di dashboard Supabase.
 
 ## Langkah 1 — Buat proyek Supabase
 
@@ -47,11 +49,11 @@ Agar katalog langsung terlihat saat pertama dicoba:
 1. SQL Editor → **New query**.
 2. Salin isi `supabase/seed.sql`, tempel, klik **Run**.
 3. Hasilnya: 6 kategori final (Sepatu, Hoodie & Crewneck, Celana & Denim,
-   Jaket, Kemeja, Aksesoris), pengaturan toko contoh, dan 26 produk dummy
-   berfoto internet (Pexels) berlabel "(Contoh)". Produk contoh dapat
-   diarsipkan dari menu Produk setelah data toko asli masuk. Berkas ini aman
-   dijalankan ulang; bila seed versi lama sudah pernah dijalankan, produk
-   dummy lama dipetakan ke kategori final dan dummy dress/rok dihapus.
+   Jaket, Kemeja, Aksesoris), pengaturan toko, dan 26 produk berfoto
+   internet (Pexels). Produk tersebut dapat diarsipkan dari menu Produk
+   setelah data toko asli masuk. Berkas ini aman dijalankan ulang; bila seed
+   versi lama sudah pernah dijalankan, produk lama dipetakan ke kategori
+   final, produk dress/rok dihapus, dan label "(Contoh)" lama dibersihkan.
 
 ## Langkah 4 — Buat akun administrator dan kasir
 
@@ -104,15 +106,14 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173`. Banner di atas halaman harus berubah menjadi
-hijau **Terhubung Supabase**. Bila dev server sudah berjalan sebelum
+Buka `http://localhost:5173`. Aplikasi tidak menampilkan penanda mode;
+keberhasilan sambungan dibuktikan checklist di bawah. Bila dev server sudah berjalan sebelum
 `.env.local` diisi, hentikan dengan `Ctrl+C` lalu jalankan lagi, karena Vite
 hanya membaca berkas env saat start.
 
 ## Checklist verifikasi
 
-- [ ] Banner hijau **Terhubung Supabase** tampil, bukan Mode Demo.
-- [ ] Katalog menampilkan produk contoh dari seed (bila Langkah 3 dijalankan),
+- [ ] Katalog menampilkan produk dari seed (bila Langkah 3 dijalankan),
       tanpa login.
 - [ ] Login dengan akun administrator dari Langkah 4 berhasil dan menu
       Dashboard/Produk/Laporan muncul.
@@ -129,12 +130,12 @@ hanya membaca berkas env saat start.
 
 ## Troubleshooting
 
-**Banner masih Mode Demo.**
+**Data masih data lokal, bukan dari Supabase.**
 `.env.local` belum ada, namanya salah (misalnya `.env.local.txt`), isinya
 kosong, atau dev server belum di-restart setelah env diisi. Periksa nama
 variabel persis `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
 
-**"Tabel Supabase belum dibuat".**
+**"Database belum siap".**
 Migrasi Langkah 2 belum dijalankan atau gagal di tengah. Jalankan ulang
 seluruh berkas migrasi di SQL Editor dan baca pesan galat pertamanya.
 

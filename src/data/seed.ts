@@ -38,8 +38,8 @@ const PRODUCTS: SeedProduct[] = [
   ['Jam Tangan Tali Kulit', 'Aksesoris', 'No Brand', 'All size', 'Cokelat', 'very_good', '', 195000, 95000, 1, '⌚', 35],
 ]
 
-// Foto dummy dari internet (images.pexels.com), sama dengan supabase/seed.sql.
-// Hanya untuk contoh; placeholder SVG dipakai bila URL kosong.
+// Foto produk dari internet (images.pexels.com), sama dengan supabase/seed.sql.
+// Placeholder SVG dipakai bila URL kosong.
 const PHOTOS: string[] = [
   'https://images.pexels.com/photos/2787249/pexels-photo-2787249.jpeg?auto=compress&cs=tinysrgb&w=800',
   'https://images.pexels.com/photos/8858124/pexels-photo-8858124.jpeg?auto=compress&cs=tinysrgb&w=800',
@@ -95,8 +95,8 @@ export function buildSeed(): Database {
 
   let db: Database = {
     users: [
-      { id: 'user-admin', name: 'Admin Toko (Contoh)', email: 'admin@thriftloop.id', password: 'admin123', role: 'admin', isActive: true, createdAt: daysAgo(30).toISOString() },
-      { id: 'user-kasir', name: 'Kasir Toko (Contoh)', email: 'kasir@thriftloop.id', password: 'kasir123', role: 'cashier', isActive: true, createdAt: daysAgo(30).toISOString() },
+      { id: 'user-admin', name: 'Admin Toko', email: 'admin@thriftloop.id', password: 'admin123', role: 'admin', isActive: true, createdAt: daysAgo(30).toISOString() },
+      { id: 'user-kasir', name: 'Kasir Toko', email: 'kasir@thriftloop.id', password: 'kasir123', role: 'cashier', isActive: true, createdAt: daysAgo(30).toISOString() },
       { id: 'user-nonaktif', name: 'Staf Lama (Nonaktif)', email: 'nonaktif@thriftloop.id', password: 'kasir123', role: 'cashier', isActive: false, createdAt: daysAgo(30).toISOString() },
     ],
     categories,
@@ -104,15 +104,15 @@ export function buildSeed(): Database {
     movements: products.map((p, i) => ({
       id: `mov-${i + 1}`, productId: p.id, productSku: p.sku, productName: p.name,
       changeQty: p.stock, stockBefore: 0, stockAfter: p.stock,
-      reason: 'initial' as const, note: 'Data contoh', referenceCode: '',
-      createdBy: 'user-admin', createdByName: 'Admin Toko (Contoh)',
+      reason: 'initial' as const, note: 'Stok awal', referenceCode: '',
+      createdBy: 'user-admin', createdByName: 'Admin Toko',
       createdAt: p.createdAt,
     })),
     transactions: [],
     settings: {
-      name: 'ThriftLoop Store (Contoh)',
-      description: 'Toko thrift contoh untuk demo ThriftLoop. Ganti nama, alamat, dan nomor WhatsApp ini lewat menu Pengaturan setelah login sebagai administrator.',
-      address: 'Jl. Contoh No. 1, Bandar Lampung',
+      name: 'ThriftLoop Store',
+      description: 'Toko thrift preloved pilihan di Bandar Lampung. Setiap item unik, sudah dicek kondisinya, dan siap pakai. Cek katalognya dari rumah, lalu ambil langsung di toko.',
+      address: 'Bandar Lampung',
       openingHours: 'Senin–Sabtu 09.00–20.00 WIB, Minggu 10.00–18.00 WIB',
       whatsappNumber: '6281200000000',
       logoUrl: '',
@@ -141,7 +141,7 @@ export function buildSeed(): Database {
   // Satu transaksi dibatalkan agar riwayat dan laporan menunjukkan pengecualiannya.
   sell([{ productId: 'prod-10', quantity: 1 }], 0, 'cash', 100000, 'seed-5', daysAgo(1, 16))
   const cancelled = db.transactions.find((t) => t.idempotencyKey === 'seed-5')!
-  db = cancelSale(db, admin, cancelled.id, 'Pelanggan menukar ukuran (contoh)', daysAgo(1, 17))
+  db = cancelSale(db, admin, cancelled.id, 'Pelanggan menukar ukuran', daysAgo(1, 17))
 
   return db
 }

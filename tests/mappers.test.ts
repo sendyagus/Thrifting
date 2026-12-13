@@ -95,8 +95,8 @@ test('pesan galat Supabase diterjemahkan membantu', () => {
   assert.match(friendlySupabaseError(new Error('Invalid login credentials')),
     /Email atau kata sandi salah/)
   assert.match(friendlySupabaseError(new Error('relation "public.products" does not exist')),
-    /migrasi/)
-  assert.match(friendlySupabaseError(new Error('Failed to fetch')), /VITE_SUPABASE_URL/)
+    /Database belum siap/)
+  assert.match(friendlySupabaseError(new Error('Failed to fetch')), /Tidak dapat terhubung ke server/)
   assert.match(friendlySupabaseError(new Error('Stok TL-000001 tidak cukup (tersedia 0)')),
     /tidak cukup/)
 })

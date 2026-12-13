@@ -200,16 +200,16 @@ export function friendlySupabaseError(err: unknown): string {
   if (msg.includes('invalid login credentials'))
     return 'Email atau kata sandi salah.'
   if (msg.includes('email not confirmed'))
-    return 'Email akun belum dikonfirmasi. Minta administrator mengonfirmasi akun di dashboard Supabase (Authentication → Users).'
+    return 'Email akun belum dikonfirmasi. Minta administrator mengonfirmasinya.'
   if (msg.includes('failed to fetch') || msg.includes('networkerror') || msg.includes('load failed'))
-    return 'Tidak dapat terhubung ke Supabase. Periksa koneksi internet dan nilai VITE_SUPABASE_URL di .env.local, lalu restart npm run dev.'
+    return 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda, lalu coba lagi.'
   if (msg.includes('relation') && msg.includes('does not exist') ||
       msg.includes('could not find the table') || msg.includes('schema cache'))
-    return 'Tabel Supabase belum dibuat. Jalankan migrasi supabase/migrations/20261213000000_init_thriftloop.sql di SQL Editor Supabase, lalu muat ulang halaman.'
+    return 'Database belum siap. Hubungi administrator.'
   if (msg.includes('invalid api key') || msg.includes('no api key') || msg.includes('jwt'))
-    return 'Kunci Supabase tidak valid. Periksa VITE_SUPABASE_ANON_KEY di .env.local (pakai anon key, bukan service_role), lalu restart npm run dev.'
+    return 'Konfigurasi aplikasi belum benar. Hubungi administrator.'
   if (msg.includes('row-level security') || msg.includes('permission denied'))
-    return 'Akses ditolak oleh kebijakan keamanan (RLS) Supabase. Pastikan peran akun Anda sesuai dan migrasi terbaru sudah dijalankan.'
+    return 'Akses ditolak. Pastikan peran akun Anda sesuai, atau hubungi administrator.'
   if (msg.includes('duplicate key') && msg.includes('categories'))
     return 'Kategori dengan nama/slug itu sudah ada.'
   if (msg.includes('duplicate key') && msg.includes('sku'))
@@ -217,7 +217,7 @@ export function friendlySupabaseError(err: unknown): string {
   if (msg.includes('foreign key') && msg.includes('categories'))
     return 'Kategori masih dipakai produk sehingga tidak dapat dihapus. Nonaktifkan saja.'
   if (msg.includes('bucket not found'))
-    return 'Bucket Storage product-images belum ada. Jalankan ulang bagian storage pada migrasi, atau buat bucket publik bernama product-images di dashboard Supabase.'
+    return 'Penyimpanan foto belum siap. Hubungi administrator.'
   // Pesan dari RPC create_sale/cancel_sale/adjust_stock sudah Bahasa Indonesia.
-  return raw || 'Terjadi kesalahan saat menghubungi Supabase.'
+  return raw || 'Terjadi kesalahan saat menghubungi server.'
 }

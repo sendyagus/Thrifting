@@ -129,8 +129,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             await client.auth.signOut()
             if (!cancelled) {
               setLoadError(
-                'Profil staf untuk akun ini belum ada di tabel profiles. ' +
-                'Jalankan migrasi terbaru (trigger profiles) atau supabase/bootstrap_admin.sql, lalu login lagi.',
+                'Profil staf untuk akun ini belum tersedia. Hubungi administrator.',
               )
             }
           }
@@ -186,8 +185,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (!profile) {
         await supabase.auth.signOut()
         throw new Error(
-          'Profil staf untuk akun ini belum ada di tabel profiles. ' +
-          'Jalankan migrasi terbaru atau supabase/bootstrap_admin.sql, lalu login lagi.',
+          'Profil staf untuk akun ini belum tersedia. Hubungi administrator.',
         )
       }
       if (!profile.isActive) {
@@ -408,9 +406,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }): Promise<void> => {
     if (mode === 'supabase') {
       throw new Error(
-        'Akun staf baru dibuat di dashboard Supabase (Authentication → Users → Add user). ' +
-        'Setelah dibuat, akun otomatis muncul di daftar ini dengan peran Kasir; ' +
-        'ubah perannya di sini bila perlu. Lihat docs/SUPABASE-SETUP.md.',
+        'Akun staf baru dibuat oleh administrator. Setelah dibuat, akun ' +
+        'otomatis muncul di daftar ini dengan peran Kasir; ubah perannya ' +
+        'di sini bila perlu.',
       )
     }
     const user: User = {
