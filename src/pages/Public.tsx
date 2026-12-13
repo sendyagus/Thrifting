@@ -539,6 +539,7 @@ export function LoginPage() {
     <div className="mx-auto max-w-md">
       <div className="glass-strong rise relative overflow-hidden px-6 py-6 text-frost">
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-aurora-teal/30 blur-3xl" />
+        <img src="/logo.svg" alt="Logo ThriftLoop" className="relative mb-4 h-20 w-20 rounded-2xl border border-white/20 object-cover shadow-glow-aurora" />
         <p className="aurora-text relative text-[11px] font-extrabold uppercase tracking-label">Ruang belakang toko</p>
         <h1 className="relative mt-1 font-display text-3xl uppercase leading-none">Login staf</h1>
         <p className="relative mt-2 text-sm font-medium text-frost/75">Khusus administrator dan kasir toko.</p>

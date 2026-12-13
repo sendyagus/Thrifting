@@ -44,9 +44,7 @@ function Layout({ children }: { children: ReactNode }) {
             {db.settings.logoUrl
               ? <img src={db.settings.logoUrl} alt="Logo" className="h-10 w-10 rounded-xl border border-white/20 object-cover" />
               : (
-                <span className="flex h-10 w-10 -rotate-3 items-center justify-center rounded-xl border border-white/25 bg-[#FF8A3D] bg-gradient-to-br from-burnt to-mustard font-display text-sm text-[#200D04] shadow-glow-orange">
-                  TL
-                </span>
+                <img src="/logo.svg" alt="Logo ThriftLoop" className="h-11 w-11 rounded-xl border border-white/20 object-cover shadow-glow-aurora" />
               )}
             <span className="leading-none">
               <span className="block font-display text-lg uppercase tracking-tight">
