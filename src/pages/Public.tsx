@@ -71,7 +71,7 @@ export function HomePage() {
                 className="absolute bottom-8 left-1/3 aspect-[4/5] w-44 -rotate-1 rounded-2xl border border-white/25 object-cover shadow-glass" />
             )}
             <span className="stamp absolute bottom-6 right-6 bg-black/45 text-base text-burnt-light backdrop-blur-md">1 of 1</span>
-            <span className="absolute left-6 top-4 font-display text-sm uppercase tracking-wide text-white">
+            <span className="glass-soft absolute left-6 top-4 !rounded-full px-3 py-1 font-display text-sm uppercase tracking-wide text-frost">
               Baru masuk rak ↓
             </span>
           </div>
@@ -98,7 +98,7 @@ export function HomePage() {
                   i % 4 === 0 ? 'hover:shadow-glow-aurora' : i % 4 === 1 ? 'bg-gradient-to-br from-mustard/25 to-transparent hover:shadow-glow-orange' : i % 4 === 2 ? 'bg-gradient-to-br from-aurora-blue/20 to-transparent hover:shadow-glow-aurora' : 'bg-gradient-to-br from-aurora-violet/20 to-transparent hover:shadow-glow-aurora'
                 }`}
               >
-                <span className="text-[10px] font-extrabold uppercase tracking-label opacity-70">
+                <span className="text-[10px] font-extrabold uppercase tracking-label text-mist">
                   Rak {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="mt-1 block font-display text-xl uppercase leading-none">{c.name}</span>
@@ -445,7 +445,7 @@ export function ProductDetailPage() {
               <a
                 href={`https://wa.me/${db.settings.whatsappNumber.replace(/[^0-9]/g, '')}?text=${waText}`}
                 target="_blank" rel="noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/25 bg-gradient-to-r from-moss-dark to-moss px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-glow-aurora transition hover:-translate-y-0.5 hover:brightness-110"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/25 bg-gradient-to-r from-[#0B5C36] to-moss-dark px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-glow-aurora transition hover:-translate-y-0.5 hover:brightness-110"
               >
                 Tanya via WhatsApp
               </a>
@@ -559,13 +559,13 @@ export function LoginPage() {
           {busy ? 'Memeriksa…' : 'Masuk →'}
         </button>
         {mode === 'demo' ? (
-          <div className="stitch-border mt-6 bg-white/[0.05] px-4 py-3 text-xs font-semibold leading-relaxed text-gray-700">
+          <div className="stitch-border mt-6 bg-white/[0.07] px-4 py-3 text-xs font-semibold leading-relaxed text-frost">
             <strong className="uppercase tracking-wide">Mode Demo — akun contoh:</strong><br />
             Administrator: admin@thriftloop.id / admin123<br />
             Kasir: kasir@thriftloop.id / kasir123
           </div>
         ) : (
-          <div className="stitch-border mt-6 bg-brand-50 px-4 py-3 text-xs font-semibold leading-relaxed text-brand-900">
+          <div className="stitch-border mt-6 border-brand-200 bg-brand-100 px-4 py-3 text-xs font-semibold leading-relaxed text-[#D1FAE5]">
             <strong className="uppercase tracking-wide">Terhubung Supabase.</strong> Masuk dengan akun staf yang dibuat
             administrator di dashboard Supabase (Authentication → Users).
             Akun demo lokal tidak berlaku di mode ini.

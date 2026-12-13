@@ -439,9 +439,9 @@ export function CategoriesPage() {
             {sorted.map((c, i) => (
               <tr key={c.id}>
                 <td className="px-4 py-3">
-                  <button className="px-1 text-gray-500 disabled:opacity-30" disabled={i === 0}
+                  <button className="px-1 text-gray-500 disabled:opacity-45" disabled={i === 0}
                     onClick={() => void move(c, -1)} aria-label="Naik">↑</button>
-                  <button className="px-1 text-gray-500 disabled:opacity-30" disabled={i === sorted.length - 1}
+                  <button className="px-1 text-gray-500 disabled:opacity-45" disabled={i === sorted.length - 1}
                     onClick={() => void move(c, 1)} aria-label="Turun">↓</button>
                 </td>
                 <td className="px-4 py-3 font-medium">{c.name}</td>

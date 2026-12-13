@@ -104,7 +104,7 @@ function Layout({ children }: { children: ReactNode }) {
             Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di .env.local untuk memakai Supabase.
           </div>
         ) : (
-          <div className="border-t border-aurora-emerald/40 bg-gradient-to-r from-moss-dark via-moss to-aurora-teal/80 px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-md">
+          <div className="border-t border-aurora-emerald/40 bg-gradient-to-r from-[#0B3D26] via-[#0E5233] to-[#0B4A42] px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-[#D1FAE5] backdrop-blur-md">
             <strong>Terhubung Supabase</strong> — data tersimpan di database Supabase.
           </div>
         )}
@@ -138,7 +138,7 @@ function Layout({ children }: { children: ReactNode }) {
               <Link to="/login" className="hover:text-aurora-teal">Login Staf</Link>
             </nav>
           </div>
-          <p className="mt-6 text-[11px] font-bold uppercase tracking-label text-frost/50">
+          <p className="mt-6 text-[11px] font-bold uppercase tracking-label text-frost/70">
             Website Katalog dan Manajemen Toko Thrift · Team Excellence, IF 24 CDx,
             Universitas Teknokrat Indonesia
           </p>

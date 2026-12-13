@@ -96,7 +96,7 @@ body::after {
 
 .glass-soft {
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
-  background-color: rgba(16, 19, 28, 0.6);
+  background-color: rgba(13, 16, 24, 0.78);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.11);
@@ -232,7 +232,7 @@ table thead th {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #9aa3b2;
+  color: #B7BFCF;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 table tbody tr {
@@ -251,6 +251,12 @@ table td button {
 
 input[type='number'] {
   font-variant-numeric: tabular-nums;
+}
+
+input:disabled, select:disabled, textarea:disabled {
+  color: #B7BFCF;
+  opacity: 0.8;
+  cursor: not-allowed;
 }
 
 select option {

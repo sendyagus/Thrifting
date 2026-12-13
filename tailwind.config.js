@@ -11,7 +11,7 @@ export default {
         night: '#0A0B0F',
         panel: '#12151F',
         frost: '#F4F1EA',
-        mist: '#A7B0C0',
+        mist: '#B9C2D2',
         aurora: {
           teal: '#2DD4BF',
           emerald: '#34D399',
@@ -38,7 +38,7 @@ export default {
         gray: {
           50: 'rgba(255, 255, 255, 0.04)', 100: 'rgba(255, 255, 255, 0.08)',
           200: 'rgba(255, 255, 255, 0.14)', 300: 'rgba(255, 255, 255, 0.22)',
-          400: '#8B94A7', 500: '#9AA3B2', 600: '#AEB6C4', 700: '#C6CDD9',
+          400: '#A9B2C3', 500: '#B7BFCF', 600: '#C7CEDC', 700: '#D6DCE7',
           800: '#E2E7F0', 900: '#F2F4F8',
         },
         red: {
