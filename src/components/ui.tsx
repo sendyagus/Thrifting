@@ -9,7 +9,7 @@ export const inputCls =
 export const labelCls =
   'mb-1.5 block text-[11px] font-extrabold uppercase tracking-label text-gray-600'
 export const btnPrimary =
-  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/25 bg-gradient-to-r from-burnt via-[#FF8A3D] to-mustard px-6 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#200D04] shadow-glow-orange transition hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0'
+  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/25 bg-[#FF8A3D] bg-gradient-to-r from-burnt via-[#FF8A3D] to-mustard px-6 py-2.5 text-sm font-extrabold uppercase tracking-wide text-[#200D04] shadow-glow-orange transition hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0'
 export const btnSecondary =
   'glass-soft inline-flex min-h-[44px] items-center justify-center gap-2 !rounded-full px-6 py-2.5 text-sm font-extrabold uppercase tracking-wide text-frost transition hover:-translate-y-0.5 hover:bg-white/10 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0'
 export const btnDanger =

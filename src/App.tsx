@@ -44,7 +44,7 @@ function Layout({ children }: { children: ReactNode }) {
             {db.settings.logoUrl
               ? <img src={db.settings.logoUrl} alt="Logo" className="h-10 w-10 rounded-xl border border-white/20 object-cover" />
               : (
-                <span className="flex h-10 w-10 -rotate-3 items-center justify-center rounded-xl border border-white/25 bg-gradient-to-br from-burnt to-mustard font-display text-sm text-[#200D04] shadow-glow-orange">
+                <span className="flex h-10 w-10 -rotate-3 items-center justify-center rounded-xl border border-white/25 bg-[#FF8A3D] bg-gradient-to-br from-burnt to-mustard font-display text-sm text-[#200D04] shadow-glow-orange">
                   TL
                 </span>
               )}
@@ -92,7 +92,7 @@ function Layout({ children }: { children: ReactNode }) {
               </>
             ) : (
               <Link to="/login"
-                className="inline-flex min-h-[40px] items-center rounded-full border border-white/25 bg-gradient-to-r from-burnt to-mustard px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wide text-[#200D04] shadow-glow-orange transition hover:brightness-110">
+                className="inline-flex min-h-[40px] items-center rounded-full border border-white/25 bg-[#FF8A3D] bg-gradient-to-r from-burnt to-mustard px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wide text-[#200D04] shadow-glow-orange transition hover:brightness-110">
                 Login Staf
               </Link>
             )}

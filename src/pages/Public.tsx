@@ -163,7 +163,7 @@ export function HomePage() {
         </div>
         <Link
           to="/katalog"
-          className="flex items-center justify-center rounded-[1.25rem] border border-white/25 bg-gradient-to-br from-burnt via-[#FF8A3D] to-mustard px-8 py-6 text-center font-display text-xl uppercase leading-tight text-[#200D04] shadow-glow-orange transition hover:-translate-y-0.5 hover:brightness-110"
+          className="flex items-center justify-center rounded-[1.25rem] border border-white/25 bg-[#FF8A3D] bg-gradient-to-br from-burnt via-[#FF8A3D] to-mustard px-8 py-6 text-center font-display text-xl uppercase leading-tight text-[#200D04] shadow-glow-orange transition hover:-translate-y-0.5 hover:brightness-110"
         >
           Cek rak<br />hari ini →
         </Link>
@@ -402,7 +402,7 @@ export function ProductDetailPage() {
             {product.name}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <span className="price-tag inline-block -rotate-1 bg-gradient-to-r from-burnt to-mustard py-1.5 pr-4 font-grotesk text-3xl font-bold tabular-nums text-[#200D04] shadow-glow-orange">
+            <span className="price-tag inline-block -rotate-1 bg-[#FF8A3D] bg-gradient-to-r from-burnt to-mustard py-1.5 pr-4 font-grotesk text-3xl font-bold tabular-nums text-[#200D04] shadow-glow-orange">
               {rupiah(product.price)}
             </span>
             {sold
