@@ -31,17 +31,17 @@ export function HomePage() {
         <div aria-hidden="true" className="pointer-events-none absolute right-10 top-6 h-40 w-40 rounded-full bg-burnt/20 blur-3xl" />
         <div className="relative grid lg:grid-cols-[1.15fr_1fr]">
           <div className="relative px-5 py-10 sm:px-10 sm:py-14">
-            <p className="inline-block -rotate-2 rounded-full bg-mustard px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-label text-[#1A1405] shadow-glass-sm">
+            <p className="inline-block -rotate-2 rounded-full bg-[#F5B81D] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-label text-[#1A1405] shadow-glass-sm">
               Preloved pilihan · {db.settings.name}
             </p>
             <h1 className="mt-5 font-display text-[13.5vw] uppercase leading-[0.92] tracking-tight text-frost sm:text-6xl lg:text-7xl">
               Satu potong.
               <span className="aurora-text block">Satu pemilik.</span>
             </h1>
-            <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-gray-700">
+            <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-[#E3E8F2]">
               {db.settings.description}
             </p>
-            <p className="mt-3 max-w-md text-sm font-semibold text-gray-600">
+            <p className="mt-3 max-w-md text-sm font-semibold text-[#C9D2E0]">
               Cek foto, ukuran, dan kondisinya dari sini. Kalau cocok, gas ke toko —
               item unik tidak menunggu siapa pun.
             </p>
@@ -49,7 +49,7 @@ export function HomePage() {
               <Link to="/katalog" className={btnPrimary}>Gas lihat katalog →</Link>
               <Link to="/tentang" className={btnSecondary}>Info toko</Link>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-dashed border-white/25 pt-4 text-[12px] font-extrabold uppercase tracking-wide text-gray-700">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-dashed border-white/25 pt-4 text-[12px] font-extrabold uppercase tracking-wide text-[#D6DCE7]">
               <span>Buka: {db.settings.openingHours}</span>
               <span className="normal-case tracking-normal">{db.settings.address}</span>
             </div>
