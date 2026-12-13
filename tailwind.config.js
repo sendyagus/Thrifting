@@ -1,36 +1,49 @@
 /** @type {import('tailwindcss').Config} */
-// Bahasa visual ThriftLoop: kertas krem, tinta hitam, oranye terbakar,
-// hijau lumut, mustard. Skala "brand" dan "gray" dipetakan ulang ke palet
-// hangat supaya halaman admin/kasir/laporan ikut berubah tanpa mengubah logika.
+// Bahasa visual ThriftLoop: malam arang + liquid glass + cahaya aurora,
+// dengan aksen oranye brand dan label harga thrift yang dipertahankan.
+// Skala "gray", "brand", dan "red" dipetakan ulang ke versi gelap supaya
+// halaman admin/kasir/laporan ikut berubah tanpa mengubah logika.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        paper: '#F4EFE6',
-        cream: '#FBF7EE',
-        ink: '#16130E',
-        soot: '#2A251C',
+        night: '#0A0B0F',
+        panel: '#12151F',
+        frost: '#F4F1EA',
+        mist: '#A7B0C0',
+        aurora: {
+          teal: '#2DD4BF',
+          emerald: '#34D399',
+          blue: '#38BDF8',
+          violet: '#A78BFA',
+        },
         burnt: {
-          DEFAULT: '#D9481C',
-          dark: '#B23A12',
-          light: '#F0703C',
+          DEFAULT: '#FF6B35',
+          dark: '#E04E1A',
+          light: '#FF9A66',
         },
         moss: {
-          DEFAULT: '#4C6440',
-          dark: '#3A4F31',
-          light: '#7A9270',
+          DEFAULT: '#1E9E63',
+          dark: '#14784A',
+          light: '#6EE7B7',
         },
-        mustard: '#E3A008',
+        mustard: '#F5B81D',
         brand: {
-          50: '#F3EFE2', 100: '#E6E4D2', 200: '#CBD2B4', 300: '#A9B98E',
-          400: '#7A9270', 500: '#5C7A4E', 600: '#4C6440', 700: '#3A4F31',
-          800: '#2E4028', 900: '#22301E',
+          50: 'rgba(52, 211, 153, 0.08)', 100: 'rgba(52, 211, 153, 0.14)',
+          200: 'rgba(52, 211, 153, 0.28)', 300: '#6EE7B7',
+          400: '#34D399', 500: '#2BB673', 600: '#1E9E63', 700: '#4ADE80',
+          800: '#A7F3D0', 900: '#D1FAE5',
         },
         gray: {
-          50: '#EFE9DB', 100: '#E7DFCE', 200: '#D8CDB4', 300: '#BFB096',
-          400: '#8A7D63', 500: '#6B5F49', 600: '#4E4433', 700: '#3A3226',
-          800: '#2A251C', 900: '#16130E',
+          50: 'rgba(255, 255, 255, 0.04)', 100: 'rgba(255, 255, 255, 0.08)',
+          200: 'rgba(255, 255, 255, 0.14)', 300: 'rgba(255, 255, 255, 0.22)',
+          400: '#8B94A7', 500: '#9AA3B2', 600: '#AEB6C4', 700: '#C6CDD9',
+          800: '#E2E7F0', 900: '#F2F4F8',
+        },
+        red: {
+          100: 'rgba(248, 113, 113, 0.14)', 200: 'rgba(248, 113, 113, 0.35)',
+          600: '#F87171', 700: '#DC2626', 900: '#FECACA',
         },
       },
       fontFamily: {
@@ -39,11 +52,10 @@ export default {
         grotesk: ['"Space Grotesk"', 'Archivo', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        hard: '6px 6px 0 0 #16130E',
-        'hard-sm': '4px 4px 0 0 #16130E',
-        'hard-xs': '2px 2px 0 0 #16130E',
-        'hard-burnt': '6px 6px 0 0 #D9481C',
-        'hard-cream': '6px 6px 0 0 #F4EFE6',
+        glass: '0 24px 60px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+        'glass-sm': '0 14px 36px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.12)',
+        'glow-orange': '0 18px 50px -12px rgba(255, 107, 53, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.18)',
+        'glow-aurora': '0 18px 50px -12px rgba(45, 212, 191, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.16)',
       },
       letterSpacing: {
         label: '0.18em',

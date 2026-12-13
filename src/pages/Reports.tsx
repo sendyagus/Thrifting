@@ -129,8 +129,8 @@ export function ReportsPage() {
               {report.daily.map((d) => (
                 <div key={d.date} className="flex items-center gap-3 text-sm">
                   <span className="w-24 shrink-0 text-gray-500">{d.date}</span>
-                  <div className="h-4 flex-1 border-[1.5px] border-ink bg-paper">
-                    <div className="h-full bg-burnt"
+                  <div className="h-4 flex-1 overflow-hidden rounded-full border border-white/10 bg-white/[0.05]">
+                    <div className="aurora-bar h-full"
                       style={{ width: `${Math.round(d.total / maxDaily * 100)}%` }} />
                   </div>
                   <span className="w-28 shrink-0 text-right font-medium">{rupiah(d.total)}</span>

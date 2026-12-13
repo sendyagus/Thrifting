@@ -23,9 +23,9 @@ function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode 
 }
 
 const navCls = ({ isActive }: { isActive: boolean }) =>
-  `px-2.5 py-1.5 text-[12px] font-extrabold uppercase tracking-wide transition ${isActive
-    ? 'bg-ink text-paper'
-    : 'text-ink hover:bg-mustard'}`
+  `rounded-full px-3 py-2 text-[12px] font-extrabold uppercase tracking-wide transition ${isActive
+    ? 'bg-white/10 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)] ring-1 ring-white/20'
+    : 'text-mist hover:bg-white/[0.07] hover:text-white'}`
 
 function Layout({ children }: { children: ReactNode }) {
   const { db, currentUser, logout, mode, loading, loadError, refresh } = useStore()
@@ -37,20 +37,20 @@ function Layout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="paper-grain flex min-h-screen flex-col font-sans text-ink">
-      <header className="no-print sticky top-0 z-40 border-b-[3px] border-ink bg-paper">
+    <div className="flex min-h-screen flex-col font-sans text-frost">
+      <header className="no-print sticky top-0 z-40 border-b border-white/10 bg-night/65 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-xl backdrop-saturate-150">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-6">
           <Link to="/" className="mr-1 flex items-center gap-2.5" aria-label="ThriftLoop, ke beranda">
             {db.settings.logoUrl
-              ? <img src={db.settings.logoUrl} alt="Logo" className="h-10 w-10 border-2 border-ink object-cover" />
+              ? <img src={db.settings.logoUrl} alt="Logo" className="h-10 w-10 rounded-xl border border-white/20 object-cover" />
               : (
-                <span className="flex h-10 w-10 -rotate-3 items-center justify-center border-2 border-ink bg-burnt font-display text-sm text-cream shadow-hard-xs">
+                <span className="flex h-10 w-10 -rotate-3 items-center justify-center rounded-xl border border-white/25 bg-gradient-to-br from-burnt to-mustard font-display text-sm text-[#200D04] shadow-glow-orange">
                   TL
                 </span>
               )}
             <span className="leading-none">
               <span className="block font-display text-lg uppercase tracking-tight">
-                Thrift<span className="text-burnt">Loop</span>
+                Thrift<span className="aurora-text">Loop</span>
               </span>
               <span className="mt-1 block max-w-[180px] truncate text-[10px] font-extrabold uppercase tracking-label text-gray-500">
                 {db.settings.name}
@@ -86,30 +86,30 @@ function Layout({ children }: { children: ReactNode }) {
                   </span>
                 </span>
                 <button onClick={doLogout}
-                  className="border-2 border-ink bg-cream px-3 py-1.5 text-[12px] font-extrabold uppercase tracking-wide shadow-hard-xs transition hover:bg-ink hover:text-paper">
+                  className="glass-soft min-h-[40px] !rounded-full px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wide text-frost transition hover:bg-white/10">
                   Keluar
                 </button>
               </>
             ) : (
               <Link to="/login"
-                className="border-2 border-ink bg-ink px-3.5 py-1.5 text-[12px] font-extrabold uppercase tracking-wide text-paper shadow-hard-xs transition hover:bg-burnt">
+                className="inline-flex min-h-[40px] items-center rounded-full border border-white/25 bg-gradient-to-r from-burnt to-mustard px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wide text-[#200D04] shadow-glow-orange transition hover:brightness-110">
                 Login Staf
               </Link>
             )}
           </div>
         </div>
         {mode === 'demo' ? (
-          <div className="border-t-2 border-ink bg-mustard px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-ink">
+          <div className="border-t border-mustard/40 bg-mustard/90 px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-[#1A1405] backdrop-blur-md">
             <strong>Mode Demo</strong> — data contoh tersimpan di peramban ini.
             Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di .env.local untuk memakai Supabase.
           </div>
         ) : (
-          <div className="border-t-2 border-ink bg-moss px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-cream">
+          <div className="border-t border-aurora-emerald/40 bg-gradient-to-r from-moss-dark via-moss to-aurora-teal/80 px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-md">
             <strong>Terhubung Supabase</strong> — data tersimpan di database Supabase.
           </div>
         )}
         {loadError && (
-          <div role="alert" className="border-t-2 border-ink bg-red-700 px-4 py-2 text-center text-xs font-bold text-white">
+          <div role="alert" className="border-t border-red-200 bg-red-700/90 px-4 py-2 text-center text-xs font-bold text-white backdrop-blur-md">
             {loadError}{' '}
             <button className="underline" onClick={() => void refresh().catch(() => undefined)}>
               Coba lagi
@@ -122,23 +122,23 @@ function Layout({ children }: { children: ReactNode }) {
           ? <p className="py-16 text-center text-sm font-bold uppercase tracking-label text-gray-500">Memuat data…</p>
           : children}
       </main>
-      <footer className="no-print ink-grain mt-10 border-t-[3px] border-ink text-paper">
+      <footer className="no-print relative mt-14 overflow-hidden border-t border-white/10 bg-black/30 text-frost backdrop-blur-md">
         <div className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6">
           <p className="font-display text-[13vw] uppercase leading-[0.85] tracking-tight sm:text-7xl lg:text-8xl">
-            Thrift<span className="text-burnt-light">Loop</span>
+            Thrift<span className="aurora-text">Loop</span>
           </p>
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t-2 border-dashed border-paper/40 pt-5">
-            <p className="max-w-md text-sm font-medium text-paper/80">
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-dashed border-white/25 pt-5">
+            <p className="max-w-md text-sm font-medium text-frost/80">
               Satu potong, satu pemilik. Preloved pilihan yang sudah dicek kondisinya,
               siap dipakai lagi — bukan dibuang.
             </p>
             <nav className="flex gap-4 text-[12px] font-extrabold uppercase tracking-wide" aria-label="Navigasi kaki">
-              <Link to="/katalog" className="hover:text-mustard">Katalog</Link>
-              <Link to="/tentang" className="hover:text-mustard">Info Toko</Link>
-              <Link to="/login" className="hover:text-mustard">Login Staf</Link>
+              <Link to="/katalog" className="hover:text-aurora-teal">Katalog</Link>
+              <Link to="/tentang" className="hover:text-aurora-teal">Info Toko</Link>
+              <Link to="/login" className="hover:text-aurora-teal">Login Staf</Link>
             </nav>
           </div>
-          <p className="mt-6 text-[11px] font-bold uppercase tracking-label text-paper/50">
+          <p className="mt-6 text-[11px] font-bold uppercase tracking-label text-frost/50">
             Website Katalog dan Manajemen Toko Thrift · Team Excellence, IF 24 CDx,
             Universitas Teknokrat Indonesia
           </p>

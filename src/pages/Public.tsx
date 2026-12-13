@@ -25,15 +25,18 @@ export function HomePage() {
   return (
     <div>
       {/* Hero poster */}
-      <section className="rise relative overflow-hidden border-[3px] border-ink bg-cream shadow-hard">
-        <div className="grid lg:grid-cols-[1.15fr_1fr]">
+      <section className="glass-strong rise relative overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-aurora-teal/25 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-aurora-violet/20 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute right-10 top-6 h-40 w-40 rounded-full bg-burnt/20 blur-3xl" />
+        <div className="relative grid lg:grid-cols-[1.15fr_1fr]">
           <div className="relative px-5 py-10 sm:px-10 sm:py-14">
-            <p className="inline-block -rotate-2 border-2 border-ink bg-mustard px-3 py-1 text-[11px] font-extrabold uppercase tracking-label text-ink">
+            <p className="inline-block -rotate-2 rounded-full bg-mustard px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-label text-[#1A1405] shadow-glass-sm">
               Preloved pilihan · {db.settings.name}
             </p>
-            <h1 className="mt-5 font-display text-[13.5vw] uppercase leading-[0.92] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 font-display text-[13.5vw] uppercase leading-[0.92] tracking-tight text-frost sm:text-6xl lg:text-7xl">
               Satu potong.
-              <span className="block text-burnt">Satu pemilik.</span>
+              <span className="aurora-text block">Satu pemilik.</span>
             </h1>
             <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-gray-700">
               {db.settings.description}
@@ -46,29 +49,29 @@ export function HomePage() {
               <Link to="/katalog" className={btnPrimary}>Gas lihat katalog →</Link>
               <Link to="/tentang" className={btnSecondary}>Info toko</Link>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t-2 border-dashed border-ink/40 pt-4 text-[12px] font-extrabold uppercase tracking-wide text-gray-700">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-dashed border-white/25 pt-4 text-[12px] font-extrabold uppercase tracking-wide text-gray-700">
               <span>Buka: {db.settings.openingHours}</span>
               <span className="normal-case tracking-normal">{db.settings.address}</span>
             </div>
-            <span className="stamp absolute right-5 top-6 hidden text-sm text-moss md:inline-flex">
+            <span className="stamp absolute right-5 top-6 hidden text-sm text-aurora-emerald md:inline-flex">
               Sudah dicek
             </span>
           </div>
-          <div className="relative hidden min-h-[420px] border-l-[3px] border-ink bg-moss lg:block" aria-hidden="true">
+          <div className="relative hidden min-h-[420px] overflow-hidden border-l border-white/10 bg-gradient-to-br from-aurora-emerald/25 via-aurora-blue/15 to-aurora-violet/25 lg:block" aria-hidden="true">
             {featured[0] && (
               <img src={primaryImage(featured[0])} alt=""
-                className="absolute left-8 top-8 aspect-[4/5] w-56 -rotate-3 border-[3px] border-ink object-cover shadow-hard" />
+                className="absolute left-8 top-8 aspect-[4/5] w-56 -rotate-3 rounded-2xl border border-white/25 object-cover shadow-glass" />
             )}
             {featured[1] && (
               <img src={primaryImage(featured[1])} alt=""
-                className="absolute right-8 top-24 aspect-[4/5] w-52 rotate-2 border-[3px] border-ink object-cover shadow-hard" />
+                className="absolute right-8 top-24 aspect-[4/5] w-52 rotate-2 rounded-2xl border border-white/25 object-cover shadow-glass" />
             )}
             {featured[2] && (
               <img src={primaryImage(featured[2])} alt=""
-                className="absolute bottom-8 left-1/3 aspect-[4/5] w-44 -rotate-1 border-[3px] border-ink object-cover shadow-hard" />
+                className="absolute bottom-8 left-1/3 aspect-[4/5] w-44 -rotate-1 rounded-2xl border border-white/25 object-cover shadow-glass" />
             )}
-            <span className="stamp absolute bottom-6 right-6 bg-cream text-base text-burnt">1 of 1</span>
-            <span className="absolute left-6 top-4 font-display text-sm uppercase tracking-wide text-cream">
+            <span className="stamp absolute bottom-6 right-6 bg-black/45 text-base text-burnt-light backdrop-blur-md">1 of 1</span>
+            <span className="absolute left-6 top-4 font-display text-sm uppercase tracking-wide text-white">
               Baru masuk rak ↓
             </span>
           </div>
@@ -91,8 +94,8 @@ export function HomePage() {
               <Link
                 key={c.id}
                 to={`/katalog?kategori=${c.id}`}
-                className={`group border-2 border-ink p-4 shadow-hard-sm transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard ${
-                  i % 4 === 0 ? 'bg-ink text-paper' : i % 4 === 1 ? 'bg-mustard text-ink' : i % 4 === 2 ? 'bg-cream text-ink' : 'bg-moss text-cream'
+                className={`glass glass-shine group p-5 text-frost transition duration-300 hover:-translate-y-1 ${
+                  i % 4 === 0 ? 'hover:shadow-glow-aurora' : i % 4 === 1 ? 'bg-gradient-to-br from-mustard/25 to-transparent hover:shadow-glow-orange' : i % 4 === 2 ? 'bg-gradient-to-br from-aurora-blue/20 to-transparent hover:shadow-glow-aurora' : 'bg-gradient-to-br from-aurora-violet/20 to-transparent hover:shadow-glow-aurora'
                 }`}
               >
                 <span className="text-[10px] font-extrabold uppercase tracking-label opacity-70">
@@ -115,7 +118,7 @@ export function HomePage() {
           kicker="Baru digantung"
           title="Koleksi terbaru"
           action={(
-            <Link to="/katalog" className="text-[12px] font-extrabold uppercase tracking-wide text-burnt underline decoration-2 underline-offset-4 hover:text-ink">
+            <Link to="/katalog" className="text-[12px] font-extrabold uppercase tracking-wide text-aurora-teal underline decoration-2 underline-offset-4 hover:text-white">
               Lihat semua →
             </Link>
           )}
@@ -132,17 +135,17 @@ export function HomePage() {
       </section>
 
       {/* Kenapa thrift di sini */}
-      <section className="mt-14 border-[3px] border-ink bg-ink text-paper shadow-hard-burnt">
+      <section className="glass-strong relative mt-14 overflow-hidden text-frost">
         <div className="grid sm:grid-cols-3">
           {[
             ['01', 'Dicek satu-satu', 'Kondisi tiap potong ditulis apa adanya. Ada cacat ringan? Ditulis di label, bukan disembunyikan.'],
             ['02', 'Lihat dulu, baru datang', 'Foto, ukuran, kondisi, dan harga bisa dicek dari rumah. Ke toko tinggal ambil yang cocok.'],
             ['03', 'Tidak jadi sampah', 'Setiap potong yang dipakai lagi adalah satu potong yang tidak berakhir di tempat pembuangan.'],
           ].map(([no, title, text], i) => (
-            <div key={no} className={`p-6 ${i > 0 ? 'border-t-2 border-dashed border-paper/30 sm:border-l-2 sm:border-t-0' : ''}`}>
-              <p className="font-display text-3xl text-mustard">{no}</p>
+            <div key={no} className={`p-6 ${i > 0 ? 'border-t border-dashed border-white/20 sm:border-l sm:border-t-0' : ''}`}>
+              <p className="aurora-text font-display text-3xl">{no}</p>
               <h3 className="mt-3 font-display text-lg uppercase leading-tight">{title}</h3>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-paper/75">{text}</p>
+              <p className="mt-2 text-sm font-medium leading-relaxed text-frost/75">{text}</p>
             </div>
           ))}
         </div>
@@ -150,7 +153,7 @@ export function HomePage() {
 
       {/* Papan info toko */}
       <section className="mt-14 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-stretch">
-        <div className="border-2 border-ink bg-cream p-6 shadow-hard-sm">
+        <div className="glass p-6">
           <p className="text-[11px] font-extrabold uppercase tracking-label text-burnt">Mampir ke toko</p>
           <h2 className="mt-1 font-display text-2xl uppercase leading-none">{db.settings.name}</h2>
           <div className="mt-4 grid gap-3 text-sm font-semibold text-gray-700 sm:grid-cols-2">
@@ -160,7 +163,7 @@ export function HomePage() {
         </div>
         <Link
           to="/katalog"
-          className="flex items-center justify-center border-2 border-ink bg-burnt px-8 py-6 text-center font-display text-xl uppercase leading-tight text-cream shadow-hard-sm transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard"
+          className="flex items-center justify-center rounded-[1.25rem] border border-white/25 bg-gradient-to-br from-burnt via-[#FF8A3D] to-mustard px-8 py-6 text-center font-display text-xl uppercase leading-tight text-[#200D04] shadow-glow-orange transition hover:-translate-y-0.5 hover:brightness-110"
         >
           Cek rak<br />hari ini →
         </Link>
@@ -226,8 +229,8 @@ export function CatalogPage() {
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Saring per kategori">
         <button
           onClick={() => setParam('kategori', '')}
-          className={`min-h-[40px] border-2 border-ink px-3.5 py-1.5 text-[12px] font-extrabold uppercase tracking-wide transition ${
-            category === '' ? 'bg-ink text-paper shadow-hard-xs' : 'bg-cream text-ink hover:bg-mustard'
+          className={`min-h-[40px] rounded-full px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wide transition ${
+            category === '' ? 'bg-gradient-to-r from-aurora-emerald to-aurora-teal text-[#04150F] shadow-glow-aurora' : 'glass-soft text-frost hover:bg-white/10'
           }`}
         >
           Semua rak
@@ -236,8 +239,8 @@ export function CatalogPage() {
           <button
             key={c.id}
             onClick={() => setParam('kategori', c.id)}
-            className={`min-h-[40px] border-2 border-ink px-3.5 py-1.5 text-[12px] font-extrabold uppercase tracking-wide transition ${
-              category === c.id ? 'bg-burnt text-cream shadow-hard-xs' : 'bg-cream text-ink hover:bg-mustard'
+            className={`min-h-[40px] rounded-full px-4 py-1.5 text-[12px] font-extrabold uppercase tracking-wide transition ${
+              category === c.id ? 'bg-gradient-to-r from-burnt to-mustard text-[#200D04] shadow-glow-orange' : 'glass-soft text-frost hover:bg-white/10'
             }`}
           >
             {c.name}
@@ -245,7 +248,7 @@ export function CatalogPage() {
         ))}
       </div>
 
-      <div className="mb-5 grid gap-3 border-2 border-ink bg-cream p-4 shadow-hard-sm sm:grid-cols-2 lg:grid-cols-4">
+      <div className="glass mb-5 grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <label className={labelCls} htmlFor="cari">Cari nama, merek, atau kode</label>
           <input id="cari" className={inputCls} value={q} placeholder="mis. kemeja, Uniqlo, TL-000001"
@@ -319,7 +322,7 @@ export function CatalogPage() {
           <button className={btnSecondary} disabled={page <= 1} onClick={() => setPage(page - 1)}>
             ← Sebelumnya
           </button>
-          <span className="border-2 border-ink bg-cream px-3 py-2 text-sm font-extrabold tabular-nums">
+          <span className="glass-soft px-4 py-2 text-sm font-extrabold tabular-nums">
             {page} / {totalPages}
           </span>
           <button className={btnSecondary} disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
@@ -362,19 +365,19 @@ export function ProductDetailPage() {
 
   return (
     <div>
-      <Link to="/katalog" className="mb-4 inline-block text-[12px] font-extrabold uppercase tracking-wide text-burnt underline decoration-2 underline-offset-4 hover:text-ink">
+      <Link to="/katalog" className="mb-4 inline-block text-[12px] font-extrabold uppercase tracking-wide text-aurora-teal underline decoration-2 underline-offset-4 hover:text-white">
         ← Balik ke katalog
       </Link>
       <div className="grid gap-8 md:grid-cols-2">
         <div>
-          <div className="relative overflow-hidden border-[3px] border-ink bg-gray-100 shadow-hard">
+          <div className="glass-strong relative overflow-hidden !rounded-[1.75rem] p-0">
             <img src={images[activeImg]?.url ?? primaryImage(product)} alt={product.name}
               className={`aspect-[4/5] w-full object-cover ${sold ? 'grayscale' : ''}`} />
-            <span className="absolute left-3 top-3 -rotate-3 border-2 border-ink bg-mustard px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-label text-ink">
+            <span className="absolute left-3 top-3 -rotate-3 rounded-md bg-mustard px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-label text-[#1A1405] shadow-glass-sm">
               {product.stock <= 1 && !sold ? '1 of 1' : 'Preloved'}
             </span>
             {sold && (
-              <span className="stamp absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-cream/90 px-4 py-1 text-2xl text-burnt">
+              <span className="stamp absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-black/55 px-4 py-1 text-2xl text-burnt-light backdrop-blur-md">
                 Sudah terjual
               </span>
             )}
@@ -384,7 +387,7 @@ export function ProductDetailPage() {
               {images.map((img, i) => (
                 <button key={img.id} onClick={() => setActiveImg(i)}
                   aria-label={`Lihat foto ${i + 1}`}
-                  className={`h-20 w-16 overflow-hidden border-2 transition ${i === activeImg ? 'border-burnt shadow-hard-xs' : 'border-ink opacity-70 hover:opacity-100'}`}>
+                  className={`h-20 w-16 overflow-hidden rounded-xl border transition ${i === activeImg ? 'border-aurora-teal shadow-glow-aurora' : 'border-white/15 opacity-70 hover:opacity-100'}`}>
                   <img src={img.url} alt={`${product.name} foto ${i + 1}`} className="h-full w-full object-cover" />
                 </button>
               ))}
@@ -395,11 +398,11 @@ export function ProductDetailPage() {
           <p className="text-[11px] font-extrabold uppercase tracking-label text-gray-500">
             {category?.name} · Kode {product.sku}
           </p>
-          <h1 className="mt-2 font-display text-3xl uppercase leading-[1.02] tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-2 font-display text-3xl uppercase leading-[1.02] tracking-tight text-frost sm:text-4xl">
             {product.name}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <span className="price-tag inline-block -rotate-1 bg-burnt py-1.5 pr-4 font-grotesk text-3xl font-bold tabular-nums text-cream shadow-hard-sm">
+            <span className="price-tag inline-block -rotate-1 bg-gradient-to-r from-burnt to-mustard py-1.5 pr-4 font-grotesk text-3xl font-bold tabular-nums text-[#200D04] shadow-glow-orange">
               {rupiah(product.price)}
             </span>
             {sold
@@ -408,12 +411,12 @@ export function ProductDetailPage() {
           </div>
 
           {/* Label pakaian */}
-          <div className="stitch-border mt-6 bg-cream p-5">
+          <div className="stitch-border glass-soft mt-6 p-5">
             <p className="text-center font-display text-sm uppercase tracking-wide">ThriftLoop</p>
             <p className="mt-0.5 text-center text-[10px] font-extrabold uppercase tracking-label text-gray-500">
               Label kondisi · dicek satu-satu
             </p>
-            <dl className="mt-4 divide-y divide-dashed divide-ink/30 text-sm">
+            <dl className="mt-4 divide-y divide-dashed divide-white/15 text-sm">
               {[
                 ['Merek', product.brand || '-'],
                 ['Ukuran', product.size],
@@ -423,12 +426,12 @@ export function ProductDetailPage() {
               ].map(([k, v]) => (
                 <div key={k} className="flex items-baseline justify-between gap-4 py-2">
                   <dt className="text-[11px] font-extrabold uppercase tracking-label text-gray-500">{k}</dt>
-                  <dd className="text-right font-extrabold text-ink">{v}</dd>
+                  <dd className="text-right font-extrabold text-frost">{v}</dd>
                 </div>
               ))}
             </dl>
             {product.defectNotes && (
-              <p className="mt-3 border-2 border-ink bg-mustard/40 px-3 py-2 text-sm font-semibold text-ink">
+              <p className="mt-3 rounded-xl border border-mustard/40 bg-mustard/15 px-3 py-2 text-sm font-semibold text-frost">
                 <strong>Catatan jujur:</strong> {product.defectNotes}
               </p>
             )}
@@ -442,7 +445,7 @@ export function ProductDetailPage() {
               <a
                 href={`https://wa.me/${db.settings.whatsappNumber.replace(/[^0-9]/g, '')}?text=${waText}`}
                 target="_blank" rel="noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-2 border-2 border-ink bg-moss px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-cream shadow-hard-sm transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/25 bg-gradient-to-r from-moss-dark to-moss px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-glow-aurora transition hover:-translate-y-0.5 hover:brightness-110"
               >
                 Tanya via WhatsApp
               </a>
@@ -475,25 +478,25 @@ export function AboutPage() {
   const s = db.settings
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-[11px] font-extrabold uppercase tracking-label text-burnt">Papan pengumuman toko</p>
-      <h1 className="mt-2 font-display text-4xl uppercase leading-[0.95] tracking-tight text-ink sm:text-5xl">
+      <p className="aurora-text text-[11px] font-extrabold uppercase tracking-label">Papan pengumuman toko</p>
+      <h1 className="mt-2 font-display text-4xl uppercase leading-[0.95] tracking-tight text-frost sm:text-5xl">
         {s.name}
       </h1>
-      <div className="mt-6 border-[3px] border-ink bg-cream p-6 shadow-hard sm:p-8">
+      <div className="glass-strong mt-6 p-6 sm:p-8">
         <p className="text-base font-medium leading-relaxed text-gray-700">{s.description}</p>
-        <dl className="mt-6 divide-y-2 divide-dashed divide-ink/30">
+        <dl className="mt-6 divide-y divide-dashed divide-white/15">
           <div className="flex flex-wrap gap-2 py-4">
             <dt className="w-36 shrink-0 text-[11px] font-extrabold uppercase tracking-label text-gray-500">Alamat</dt>
-            <dd className="font-extrabold text-ink">{s.address}</dd>
+            <dd className="font-extrabold text-frost">{s.address}</dd>
           </div>
           <div className="flex flex-wrap gap-2 py-4">
             <dt className="w-36 shrink-0 text-[11px] font-extrabold uppercase tracking-label text-gray-500">Jam buka</dt>
-            <dd className="font-extrabold text-ink">{s.openingHours}</dd>
+            <dd className="font-extrabold text-frost">{s.openingHours}</dd>
           </div>
           <div className="flex flex-wrap gap-2 py-4">
             <dt className="w-36 shrink-0 text-[11px] font-extrabold uppercase tracking-label text-gray-500">WhatsApp</dt>
             <dd>
-              <a className="font-extrabold text-burnt underline decoration-2 underline-offset-4 hover:text-ink"
+              <a className="font-extrabold text-aurora-teal underline decoration-2 underline-offset-4 hover:text-white"
                 target="_blank" rel="noreferrer"
                 href={`https://wa.me/${s.whatsappNumber.replace(/[^0-9]/g, '')}`}>
                 +{s.whatsappNumber.replace(/[^0-9]/g, '')}
@@ -534,14 +537,15 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <div className="rise border-[3px] border-ink bg-ink px-6 py-6 text-paper shadow-hard-burnt">
-        <p className="text-[11px] font-extrabold uppercase tracking-label text-mustard">Ruang belakang toko</p>
-        <h1 className="mt-1 font-display text-3xl uppercase leading-none">Login staf</h1>
-        <p className="mt-2 text-sm font-medium text-paper/75">Khusus administrator dan kasir toko.</p>
+      <div className="glass-strong rise relative overflow-hidden px-6 py-6 text-frost">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-aurora-teal/30 blur-3xl" />
+        <p className="aurora-text relative text-[11px] font-extrabold uppercase tracking-label">Ruang belakang toko</p>
+        <h1 className="relative mt-1 font-display text-3xl uppercase leading-none">Login staf</h1>
+        <p className="relative mt-2 text-sm font-medium text-frost/75">Khusus administrator dan kasir toko.</p>
       </div>
       <form onSubmit={submit} className={`${cardCls} mt-4 p-6`}>
         {error && (
-          <div role="alert" className="mb-4 border-2 border-ink bg-red-100 px-4 py-3 text-sm font-semibold text-red-900">
+          <div role="alert" className="mb-4 border border-white/15 bg-red-100 px-4 py-3 text-sm font-semibold text-red-900">
             {error}
           </div>
         )}
@@ -555,7 +559,7 @@ export function LoginPage() {
           {busy ? 'Memeriksa…' : 'Masuk →'}
         </button>
         {mode === 'demo' ? (
-          <div className="stitch-border mt-6 bg-paper px-4 py-3 text-xs font-semibold leading-relaxed text-gray-700">
+          <div className="stitch-border mt-6 bg-white/[0.05] px-4 py-3 text-xs font-semibold leading-relaxed text-gray-700">
             <strong className="uppercase tracking-wide">Mode Demo — akun contoh:</strong><br />
             Administrator: admin@thriftloop.id / admin123<br />
             Kasir: kasir@thriftloop.id / kasir123
