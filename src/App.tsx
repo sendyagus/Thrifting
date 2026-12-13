@@ -44,7 +44,7 @@ function Layout({ children }: { children: ReactNode }) {
             {db.settings.logoUrl
               ? <img src={db.settings.logoUrl} alt="Logo" className="h-10 w-10 rounded-xl border border-white/20 object-cover" />
               : (
-                <img src="/logo.svg" alt="Logo ThriftLoop" className="h-11 w-11 rounded-xl border border-white/20 object-cover shadow-glow-aurora" />
+                <img src="/logoo.png" alt="Logo ThriftLoop" className="h-10 w-10 rounded p-1  bg-slate-100 object-cover shadow-glow-aurora" />
               )}
             <span className="leading-none">
               <span className="block font-display text-lg uppercase tracking-tight">
@@ -137,8 +137,7 @@ function Layout({ children }: { children: ReactNode }) {
             </nav>
           </div>
           <p className="mt-6 text-[11px] font-bold uppercase tracking-label text-frost/70">
-            Website Katalog dan Manajemen Toko Thrift · Team Excellence, IF 24 CDx,
-            Universitas Teknokrat Indonesia
+            Website Katalog dan Manajemen Toko Thrift
           </p>
         </div>
       </footer>

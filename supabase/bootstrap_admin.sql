@@ -18,7 +18,7 @@ select
   'admin',
   true
 from auth.users u
-where lower(u.email) = lower('admin@contoh.id')  -- <-- GANTI email ini
+where lower(u.email) = lower('admin@thriftloop.id')  -- <-- GANTI email ini
 on conflict (id) do update
   set email = excluded.email, role = 'admin', is_active = true;
 
