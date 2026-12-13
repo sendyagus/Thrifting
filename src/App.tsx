@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { StoreProvider, useStore } from './store/store'
-import { isSupabaseConfigured } from './lib/supabase'
 import type { Role } from './types'
 import { AboutPage, CatalogPage, HomePage, LoginPage, ProductDetailPage } from './pages/Public'
 import {
@@ -12,7 +11,10 @@ import { PosPage, TransactionDetailPage, TransactionsPage } from './pages/Pos'
 import { ReportsPage } from './pages/Reports'
 
 function RequireAuth({ roles, children }: { roles?: Role[]; children: ReactNode }) {
-  const { currentUser } = useStore()
+  const { currentUser, loading } = useStore()
+  if (loading) {
+    return <p className="py-16 text-center text-sm text-gray-500">Memuat sesi…</p>
+  }
   if (!currentUser) return <Navigate to="/login" replace />
   if (roles && !roles.includes(currentUser.role)) {
     return <Navigate to={currentUser.role === 'admin' ? '/admin' : '/kasir'} replace />
@@ -26,11 +28,11 @@ const navCls = ({ isActive }: { isActive: boolean }) =>
     : 'text-gray-600 hover:bg-gray-100'}`
 
 function Layout({ children }: { children: ReactNode }) {
-  const { db, currentUser, logout } = useStore()
+  const { db, currentUser, logout, mode, loading, loadError, refresh } = useStore()
   const navigate = useNavigate()
 
-  const doLogout = () => {
-    logout()
+  const doLogout = async () => {
+    await logout()
     navigate('/')
   }
 
@@ -85,13 +87,30 @@ function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
         </div>
-        {!isSupabaseConfigured && (
+        {mode === 'demo' ? (
           <div className="bg-amber-50 px-4 py-1.5 text-center text-xs text-amber-800">
-            Mode demo lokal — data tersimpan di peramban ini. Hubungkan Supabase lewat .env untuk data bersama.
+            <strong>Mode Demo</strong> — data contoh tersimpan di peramban ini.
+            Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di .env.local untuk memakai Supabase.
+          </div>
+        ) : (
+          <div className="bg-brand-50 px-4 py-1.5 text-center text-xs text-brand-800">
+            <strong>Terhubung Supabase</strong> — data tersimpan di database Supabase.
+          </div>
+        )}
+        {loadError && (
+          <div role="alert" className="bg-red-50 px-4 py-2 text-center text-xs text-red-700">
+            {loadError}{' '}
+            <button className="font-semibold underline" onClick={() => void refresh().catch(() => undefined)}>
+              Coba lagi
+            </button>
           </div>
         )}
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+        {loading
+          ? <p className="py-16 text-center text-sm text-gray-500">Memuat data…</p>
+          : children}
+      </main>
       <footer className="no-print border-t border-gray-200 bg-white px-4 py-5 text-center text-xs text-gray-400">
         ThriftLoop — Website Katalog dan Manajemen Toko Thrift · Team Excellence, IF 24 CDx,
         Universitas Teknokrat Indonesia

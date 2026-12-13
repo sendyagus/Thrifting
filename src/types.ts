@@ -29,6 +29,8 @@ export interface ProductImage {
   id: string
   url: string
   isPrimary: boolean
+  /** Path di bucket Storage product-images (mode Supabase saja). */
+  storagePath?: string | null
 }
 
 export interface Product {

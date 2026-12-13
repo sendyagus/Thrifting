@@ -29,7 +29,23 @@ npm run preview  # pratinjau hasil build
 npm test         # tes logika inti (penjualan, stok, diskon, pembatalan, laporan)
 ```
 
-## Akun demo
+## Dua mode: Demo lokal dan Supabase
+
+Aplikasi berjalan dalam salah satu dari dua mode, ditentukan `.env.local`,
+dan modenya selalu ditampilkan sebagai banner di atas halaman:
+
+| Mode | Syarat | Data |
+|---|---|---|
+| **Mode Demo** (banner kuning) | `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` kosong | Data contoh di `localStorage` peramban |
+| **Terhubung Supabase** (banner hijau) | Keduanya terisi di `.env.local` | Database Supabase bersama semua perangkat |
+
+**Mode Demo** langsung jalan tanpa konfigurasi: 18 produk contoh, kategori,
+transaksi beberapa hari terakhir, pengaturan toko contoh. Perubahan hanya
+ada di peramban itu dan dapat dikembalikan lewat menu
+**Pengaturan → Reset Data Demo**. Kata sandi akun demo tersimpan apa adanya
+di peramban — **jangan pakai mode ini untuk data toko sebenarnya**.
+
+Akun demo (hanya Mode Demo):
 
 | Peran | Email | Kata sandi |
 |---|---|---|
@@ -37,49 +53,18 @@ npm test         # tes logika inti (penjualan, stok, diskon, pembatalan, laporan
 | Kasir | `kasir@thriftloop.id` | `kasir123` |
 | Kasir nonaktif (contoh penolakan) | `nonaktif@thriftloop.id` | `kasir123` |
 
-## Mode demo lokal vs Supabase
+**Mode Supabase** memakai Supabase Auth untuk login staf (peran dari tabel
+`profiles`), katalog dari view `public_products` tanpa harga modal, kasir
+lewat RPC `create_sale` yang atomik, pembatalan lewat `cancel_sale`,
+penyesuaian stok lewat `adjust_stock`, dan foto produk di bucket Storage
+`product-images`. Akun staf baru dibuat di dashboard Supabase
+(Authentication → Users); peran dan status aktifnya dikelola dari menu
+Pengguna di aplikasi.
 
-**Mode demo lokal (bawaan).** Tanpa konfigurasi apa pun aplikasi langsung
-jalan dengan data contoh (18 produk, kategori, transaksi beberapa hari
-terakhir, pengaturan toko contoh). Seluruh data tersimpan di `localStorage`
-peramban, jadi perubahan hanya ada di peramban itu. Data contoh dapat
-dikembalikan lewat menu **Pengaturan → Reset Data Demo**.
-
-Mode ini untuk demo dan pengembangan tampilan/logika. Kata sandi akun demo
-tersimpan apa adanya di peramban — **jangan pakai mode ini untuk data toko
-sebenarnya**.
-
-**Mode Supabase (belum terhubung penuh).** Skema database lengkap sudah
-disediakan, tetapi data layer aplikasi saat ini masih memakai penyimpanan
-lokal. Mengisi `.env` saja belum memindahkan data ke Supabase; langkah
-penyambungan data layer masih perlu dikerjakan (lihat "Status" di bawah).
-
-### Menyiapkan Supabase
-
-1. Buat proyek di [supabase.com](https://supabase.com).
-2. Jalankan migrasi `supabase/migrations/20261213000000_init_thriftloop.sql`
-   lewat SQL Editor, atau `supabase db push` bila memakai Supabase CLI.
-   Migrasi membuat 9 tabel (profiles, categories, products, product_images,
-   stock_movements, transactions, transaction_items, store_settings,
-   audit_logs), enum, indeks, RLS per peran, view produk tanpa `cost_price`,
-   RPC `create_sale` / `cancel_sale` / `adjust_stock`, serta bucket Storage
-   `product-images`.
-3. Jalankan `supabase/seed.sql` untuk kategori dan pengaturan toko awal.
-4. Buat akun staf di **Authentication → Users**, lalu tambahkan baris
-   `profiles` untuk tiap akun (contoh SQL ada di `supabase/seed.sql`).
-   Peran `admin` untuk administrator, `cashier` untuk kasir.
-5. Salin `.env.example` menjadi `.env` dan isi dari
-   **Project Settings → API**:
-
-   ```env
-   VITE_SUPABASE_URL=https://<project-ref>.supabase.co
-   VITE_SUPABASE_ANON_KEY=<anon key>
-   ```
-
-   Kunci `service_role` tidak boleh masuk frontend atau repositori.
-6. Ganti data layer `src/store` agar membaca/menulis ke Supabase
-   (katalog dari view `public_products`, kasir lewat RPC `create_sale`,
-   pembatalan lewat `cancel_sale`, foto ke bucket `product-images`).
+👉 **Panduan langkah demi langkah: [docs/SUPABASE-SETUP.md](docs/SUPABASE-SETUP.md)**
+(buat proyek, jalankan migrasi + seed opsional, buat akun admin/kasir,
+`bootstrap_admin.sql`, isi `.env.local`, checklist verifikasi,
+troubleshooting).
 
 ## Fitur
 
@@ -112,29 +97,36 @@ src/
   data/seed.ts          data contoh mode demo
   lib/core.ts           logika bisnis murni (penjualan, pembatalan, laporan)
   lib/format.ts         format Rupiah/tanggal, placeholder & kompresi foto
-  lib/supabase.ts       klien Supabase (aktif hanya bila .env terisi)
+  lib/supabase.ts       klien Supabase (aktif hanya bila .env.local terisi)
+  lib/supabaseData.ts   lapisan data Supabase (muat data, CRUD, RPC, storage)
+  lib/mappers.ts        pemetaan baris Supabase <-> tipe aplikasi + pesan galat
   pages/Public.tsx      beranda, katalog, detail, info toko, login
   pages/Admin.tsx       dashboard, produk, kategori, stok, pengguna, pengaturan, audit
   pages/Pos.tsx         kasir, riwayat & detail transaksi, struk
   pages/Reports.tsx     laporan dan ekspor CSV
-  store/store.tsx       data layer lokal (localStorage) + sesi login
+  store/store.tsx       store dua mode: demo lokal / Supabase + sesi login
   types.ts              tipe data bersama
   App.tsx               layout, navigasi, rute, penjaga peran
 supabase/
-  migrations/           skema SQL, RLS, view, RPC, storage
-  seed.sql              kategori dan pengaturan awal
-tests/core.test.ts      tes logika inti (npm test)
+  migrations/           skema SQL, RLS, view, RPC, trigger profil, storage
+  seed.sql              kategori, pengaturan, produk contoh (opsional)
+  bootstrap_admin.sql   jadikan akun tertentu administrator pertama
+tests/                  tes logika inti + mapper Supabase (npm test)
 docs/PRD-ThriftLoop.md  dokumen kebutuhan produk
+docs/SUPABASE-SETUP.md  panduan menyambungkan ke Supabase
 ```
 
 ## Status dan keterbatasan (jujur)
 
-- ✅ Aplikasi lengkap dan dapat didemokan dalam mode lokal; `npm run build`
-  dan `npm test` (10 tes logika) lulus.
-- ⚠️ Data layer Supabase **belum tersambung**: skema, RLS, dan RPC sudah
-  siap di `supabase/`, klien di `src/lib/supabase.ts` sudah ada, tetapi
-  aplikasi masih membaca/menulis `localStorage`. Ini pekerjaan lanjutan
-  yang terencana di PRD (Bab 8 dan 13).
-- ⚠️ Data toko pada mode demo adalah contoh; nama/profil toko mitra dan
-  bukti lapangan masih perlu dilengkapi kelompok (PRD Bab 16).
+- ✅ Aplikasi lengkap dalam dua mode; `npm run build` dan `npm test`
+  (tes logika inti + mapper) lulus, mode demo terverifikasi jalan.
+- ✅ Data layer Supabase tersambung penuh di kode: auth + peran `profiles`,
+  katalog publik, CRUD produk/kategori, stok, kasir RPC, pembatalan,
+  laporan, foto Storage, log audit. Kontrak frontend↔SQL (nama
+  tabel/view/RPC/parameter) ditelusuri manual terhadap berkas migrasi.
+- ⚠️ Jalur Supabase **belum teruji ke proyek Supabase nyata** karena belum
+  ada proyek/kredensialnya; verifikasi pertamanya adalah checklist di
+  [docs/SUPABASE-SETUP.md](docs/SUPABASE-SETUP.md) setelah setup dilakukan.
+- ⚠️ Data toko contoh masih contoh; nama/profil toko mitra dan bukti
+  lapangan masih perlu dilengkapi kelompok (PRD Bab 16).
 - Impor produk massal CSV (FR-23, prioritas Could) belum dikerjakan.

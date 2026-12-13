@@ -18,6 +18,7 @@ create type public.movement_reason as enum (
 -- ---------------------------------------------------------------- tabel
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
+  email text,
   full_name text not null,
   role public.user_role not null default 'cashier',
   is_active boolean not null default true,
@@ -142,6 +143,9 @@ create table public.audit_logs (
 
 create sequence public.trx_seq start with 1;
 
+create unique index profiles_email_unique_idx
+  on public.profiles (lower(email)) where email is not null;
+
 -- ---------------------------------------------------------------- indeks
 create index products_status_category_idx on public.products (status, category_id);
 create index products_sku_idx on public.products (sku);
@@ -190,6 +194,48 @@ language sql stable security definer set search_path = public as $$
   select public.current_role() is not null
 $$;
 
+-- Profil otomatis untuk pengguna Auth baru: peran bawaan kasir.
+-- Administrator pertama dinaikkan lewat supabase/bootstrap_admin.sql.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, email, full_name, role, is_active)
+  values (
+    new.id,
+    new.email,
+    coalesce(
+      nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''),
+      split_part(new.email, '@', 1),
+      'Staf'
+    ),
+    'cashier',
+    true
+  )
+  on conflict (id) do update
+    set email = excluded.email,
+        full_name = case
+          when public.profiles.full_name in ('', 'Staf') then excluded.full_name
+          else public.profiles.full_name
+        end;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- Isi profil untuk pengguna Auth yang sudah ada sebelum migrasi ini.
+insert into public.profiles (id, email, full_name, role, is_active)
+select id, email,
+       coalesce(nullif(trim(raw_user_meta_data ->> 'full_name'), ''),
+                split_part(email, '@', 1), 'Staf'),
+       'cashier', true
+from auth.users
+on conflict (id) do update set email = excluded.email;
+
 -- ---------------------------------------------------------------- RLS
 alter table public.profiles enable row level security;
 alter table public.categories enable row level security;
@@ -203,7 +249,8 @@ alter table public.audit_logs enable row level security;
 
 -- profiles: baca profil sendiri; administrator mengelola semua.
 create policy profiles_select_own on public.profiles
-  for select to authenticated using (id = auth.uid() or public.is_admin());
+  for select to authenticated
+  using (id = auth.uid() or public.is_admin() or public.is_active_staff());
 create policy profiles_admin_write on public.profiles
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
@@ -237,13 +284,10 @@ create policy stock_movements_admin_insert on public.stock_movements
 create policy transactions_select on public.transactions
   for select to authenticated
   using (public.is_admin() or cashier_id = auth.uid());
-create policy transaction_items_select on public.transaction_items
-  for select to authenticated
-  using (exists (
-    select 1 from public.transactions t
-    where t.id = transaction_id
-      and (public.is_admin() or t.cashier_id = auth.uid())
-  ));
+-- Tabel item hanya untuk administrator karena memuat unit_cost (harga modal).
+-- Kasir membaca view transaction_items_safe tanpa unit_cost di bawah.
+create policy transaction_items_admin_select on public.transaction_items
+  for select to authenticated using (public.is_admin());
 
 -- store_settings: publik membaca, admin mengubah.
 create policy store_settings_public_select on public.store_settings
@@ -276,6 +320,27 @@ where public.is_active_staff();
 
 grant select on public.public_products to anon, authenticated;
 grant select on public.staff_products to authenticated;
+
+-- Item transaksi tanpa harga modal untuk kasir (miliknya) dan administrator.
+create view public.transaction_items_safe as
+select ti.id, ti.transaction_id, ti.product_id, ti.product_name,
+       ti.product_sku, ti.category_name, ti.unit_price, ti.quantity, ti.line_total
+from public.transaction_items ti
+join public.transactions t on t.id = ti.transaction_id
+where public.is_admin() or t.cashier_id = auth.uid();
+
+grant select on public.transaction_items_safe to authenticated;
+
+-- Hak akses tabel untuk peran PostgREST (RLS tetap membatasi barisnya).
+grant select on public.categories, public.product_images, public.store_settings
+  to anon, authenticated;
+grant select, insert, update, delete on
+  public.categories, public.products, public.product_images, public.profiles
+  to authenticated;
+grant select, insert on public.stock_movements, public.audit_logs to authenticated;
+grant select on public.transactions, public.transaction_items to authenticated;
+grant update on public.store_settings to authenticated;
+grant usage, select on sequence public.sku_seq to authenticated;
 
 -- ---------------------------------------------------------------- RPC create_sale
 -- p_items: jsonb array [{"product_id": "...", "quantity": 1}, ...]

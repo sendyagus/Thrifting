@@ -5,8 +5,8 @@ import {
   CONDITION_LABEL, MOVEMENT_LABEL, STATUS_LABEL,
   type Category, type Condition, type Product, type ProductStatus, type Role, type User,
 } from '../types'
-import { buildReport, inventorySummary, adjustStock } from '../lib/core'
-import { compressImage, rupiah, slugify, tanggalWaktu, uid } from '../lib/format'
+import { buildReport, inventorySummary } from '../lib/core'
+import { compressImage, rupiah, tanggalWaktu, uid } from '../lib/format'
 import {
   Badge, ConfirmDialog, EmptyState, ErrorBox, Modal, PageTitle, StatCard,
   SuccessBox, btnDanger, btnPrimary, btnSecondary, cardCls, inputCls, labelCls,
@@ -88,7 +88,8 @@ const emptyForm = (categoryId: string): ProductForm => ({
 })
 
 export function ProductsPage() {
-  const { db, currentUser, update, audit } = useStore()
+  const { db, saveProduct, archiveProduct } = useStore()
+  const [saving, setSaving] = useState(false)
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('')
@@ -132,8 +133,8 @@ export function ProductsPage() {
     }
   }
 
-  const save = () => {
-    if (!form || !currentUser) return
+  const save = async () => {
+    if (!form) return
     setError(''); setSuccess('')
     const price = Number(form.price)
     const cost = form.costPrice === '' ? null : Number(form.costPrice)
@@ -150,64 +151,33 @@ export function ProductsPage() {
     if (form.status === 'available' && !form.images.some((i) => i.isPrimary))
       return setError('Produk tanpa foto utama tidak dapat berstatus Tersedia. Unggah foto dulu atau simpan sebagai Draft.')
 
-    let savedSku = ''
-    update((next) => {
-      if (form.id) {
-        const p = next.products.find((x) => x.id === form.id)!
-        savedSku = p.sku
-        const stockBefore = p.stock
-        Object.assign(p, {
-          name: form.name.trim(), categoryId: form.categoryId, brand: form.brand.trim(),
-          size: form.size.trim(), color: form.color.trim(), condition: form.condition,
-          defectNotes: form.defectNotes.trim(), description: form.description.trim(),
-          price, costPrice: cost, stock, status: form.status, images: form.images,
-          updatedAt: new Date().toISOString(),
-        })
-        if (stock !== stockBefore) {
-          next.movements.unshift({
-            id: uid(), productId: p.id, productSku: p.sku, productName: p.name,
-            changeQty: stock - stockBefore, stockBefore, stockAfter: stock,
-            reason: 'correction', note: 'Perubahan stok lewat formulir produk', referenceCode: '',
-            createdBy: currentUser.id, createdByName: currentUser.name,
-            createdAt: new Date().toISOString(),
-          })
-        }
-      } else {
-        next.counters.sku += 1
-        savedSku = `TL-${String(next.counters.sku).padStart(6, '0')}`
-        const product: Product = {
-          id: uid(), sku: savedSku, name: form.name.trim(), categoryId: form.categoryId,
-          brand: form.brand.trim(), size: form.size.trim(), color: form.color.trim(),
-          condition: form.condition, defectNotes: form.defectNotes.trim(),
-          description: form.description.trim(), price, costPrice: cost, stock,
-          status: form.status, images: form.images, createdBy: currentUser.id,
-          createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
-        }
-        next.products.unshift(product)
-        next.movements.unshift({
-          id: uid(), productId: product.id, productSku: product.sku, productName: product.name,
-          changeQty: stock, stockBefore: 0, stockAfter: stock,
-          reason: 'initial', note: '', referenceCode: '',
-          createdBy: currentUser.id, createdByName: currentUser.name,
-          createdAt: new Date().toISOString(),
-        })
-      }
-    })
-    audit(form.id ? 'update_product' : 'create_product', 'product', form.id ?? savedSku,
-      `${form.id ? 'Mengubah' : 'Menambah'} produk ${savedSku} ${form.name}`)
-    setForm(null)
-    setSuccess(`Produk ${savedSku} tersimpan.`)
+    setSaving(true)
+    try {
+      const savedSku = await saveProduct({
+        id: form.id, name: form.name, categoryId: form.categoryId, brand: form.brand,
+        size: form.size, color: form.color, condition: form.condition,
+        defectNotes: form.defectNotes, description: form.description,
+        price, costPrice: cost, stock, status: form.status, images: form.images,
+      })
+      setForm(null)
+      setSuccess(`Produk ${savedSku} tersimpan.`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menyimpan produk')
+    } finally {
+      setSaving(false)
+    }
   }
 
-  const archive = (p: Product) => {
-    update((next) => {
-      const target = next.products.find((x) => x.id === p.id)!
-      target.status = 'archived'
-      target.updatedAt = new Date().toISOString()
-    })
-    audit('archive_product', 'product', p.id, `Mengarsipkan produk ${p.sku} ${p.name}`)
-    setArchiveTarget(null)
-    setSuccess(`Produk ${p.sku} diarsipkan dan tidak lagi tampil di katalog.`)
+  const archive = async (p: Product) => {
+    setError(''); setSuccess('')
+    try {
+      await archiveProduct(p)
+      setArchiveTarget(null)
+      setSuccess(`Produk ${p.sku} diarsipkan dan tidak lagi tampil di katalog.`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal mengarsipkan produk')
+      setArchiveTarget(null)
+    }
   }
 
   const set = (patch: Partial<ProductForm>) => form && setForm({ ...form, ...patch })
@@ -387,7 +357,7 @@ export function ProductsPage() {
             </div>
             <div className="mt-6 flex justify-end gap-2">
               <button className={btnSecondary} onClick={() => setForm(null)}>Batal</button>
-              <button className={btnPrimary} onClick={save}>Simpan Produk</button>
+              <button className={btnPrimary} disabled={saving} onClick={() => void save()}>{saving ? 'Menyimpan…' : 'Simpan Produk'}</button>
             </div>
           </div>
         )}
@@ -396,7 +366,7 @@ export function ProductsPage() {
       <ConfirmDialog open={archiveTarget !== null} title="Arsipkan produk?"
         message={archiveTarget ? `Produk ${archiveTarget.sku} ${archiveTarget.name} akan hilang dari katalog. Riwayat transaksinya tetap tersimpan.` : ''}
         confirmLabel="Arsipkan" onCancel={() => setArchiveTarget(null)}
-        onConfirm={() => archiveTarget && archive(archiveTarget)} />
+        onConfirm={() => archiveTarget && void archive(archiveTarget)} />
     </div>
   )
 }
@@ -404,56 +374,47 @@ export function ProductsPage() {
 /* ---------------- Kategori ---------------- */
 
 export function CategoriesPage() {
-  const { db, update, audit } = useStore()
+  const { db, createCategory, moveCategory, toggleCategory, deleteCategory } = useStore()
   const [name, setName] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const sorted = [...db.categories].sort((a, b) => a.sortOrder - b.sortOrder)
   const usage = (id: string) => db.products.filter((p) => p.categoryId === id).length
 
-  const add = () => {
+  const add = async () => {
     setError(''); setSuccess('')
     if (!name.trim()) return setError('Nama kategori wajib diisi')
     if (db.categories.some((c) => c.name.toLowerCase() === name.trim().toLowerCase()))
       return setError('Kategori dengan nama itu sudah ada')
-    const category: Category = {
-      id: uid(), name: name.trim(), slug: slugify(name),
-      sortOrder: db.categories.length + 1, isActive: true,
+    try {
+      await createCategory(name)
+      setName('')
+      setSuccess(`Kategori ${name.trim()} ditambahkan.`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menambah kategori')
     }
-    update((next) => { next.categories.push(category) })
-    audit('create_category', 'category', category.id, `Menambah kategori ${category.name}`)
-    setName('')
-    setSuccess(`Kategori ${category.name} ditambahkan.`)
   }
 
-  const move = (cat: Category, dir: -1 | 1) => {
-    update((next) => {
-      const list = [...next.categories].sort((a, b) => a.sortOrder - b.sortOrder)
-      const idx = list.findIndex((c) => c.id === cat.id)
-      const swap = list[idx + dir]
-      if (!swap) return
-      const a = next.categories.find((c) => c.id === cat.id)!
-      const b = next.categories.find((c) => c.id === swap.id)!
-      ;[a.sortOrder, b.sortOrder] = [b.sortOrder, a.sortOrder]
-    })
+  const move = async (cat: Category, dir: -1 | 1) => {
+    try { await moveCategory(cat.id, dir) }
+    catch (err) { setError(err instanceof Error ? err.message : 'Gagal mengubah urutan') }
   }
 
-  const toggle = (cat: Category) => {
-    update((next) => {
-      const target = next.categories.find((c) => c.id === cat.id)!
-      target.isActive = !target.isActive
-    })
-    audit('toggle_category', 'category', cat.id,
-      `${cat.isActive ? 'Menonaktifkan' : 'Mengaktifkan'} kategori ${cat.name}`)
+  const toggle = async (cat: Category) => {
+    try { await toggleCategory(cat) }
+    catch (err) { setError(err instanceof Error ? err.message : 'Gagal mengubah status kategori') }
   }
 
-  const remove = (cat: Category) => {
+  const remove = async (cat: Category) => {
     setError(''); setSuccess('')
     if (usage(cat.id) > 0)
       return setError(`Kategori ${cat.name} masih dipakai ${usage(cat.id)} produk, tidak dapat dihapus. Nonaktifkan saja.`)
-    update((next) => { next.categories = next.categories.filter((c) => c.id !== cat.id) })
-    audit('delete_category', 'category', cat.id, `Menghapus kategori ${cat.name}`)
-    setSuccess(`Kategori ${cat.name} dihapus.`)
+    try {
+      await deleteCategory(cat)
+      setSuccess(`Kategori ${cat.name} dihapus.`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menghapus kategori')
+    }
   }
 
   return (
@@ -464,8 +425,8 @@ export function CategoriesPage() {
       <div className={`${cardCls} mb-4 flex flex-wrap gap-3`}>
         <input className={`${inputCls} max-w-xs`} placeholder="Nama kategori baru" value={name}
           onChange={(e) => setName(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && add()} />
-        <button className={btnPrimary} onClick={add}>+ Tambah Kategori</button>
+          onKeyDown={(e) => e.key === 'Enter' && void add()} />
+        <button className={btnPrimary} onClick={() => void add()}>+ Tambah Kategori</button>
       </div>
       <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
         <table className="w-full min-w-[560px] text-sm">
@@ -479,9 +440,9 @@ export function CategoriesPage() {
               <tr key={c.id}>
                 <td className="px-4 py-3">
                   <button className="px-1 text-gray-500 disabled:opacity-30" disabled={i === 0}
-                    onClick={() => move(c, -1)} aria-label="Naik">↑</button>
+                    onClick={() => void move(c, -1)} aria-label="Naik">↑</button>
                   <button className="px-1 text-gray-500 disabled:opacity-30" disabled={i === sorted.length - 1}
-                    onClick={() => move(c, 1)} aria-label="Turun">↓</button>
+                    onClick={() => void move(c, 1)} aria-label="Turun">↓</button>
                 </td>
                 <td className="px-4 py-3 font-medium">{c.name}</td>
                 <td className="px-4 py-3">{usage(c.id)}</td>
@@ -490,10 +451,10 @@ export function CategoriesPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex gap-2">
-                    <button className={btnSecondary} onClick={() => toggle(c)}>
+                    <button className={btnSecondary} onClick={() => void toggle(c)}>
                       {c.isActive ? 'Nonaktifkan' : 'Aktifkan'}
                     </button>
-                    <button className={btnSecondary} onClick={() => remove(c)}>Hapus</button>
+                    <button className={btnSecondary} onClick={() => void remove(c)}>Hapus</button>
                   </div>
                 </td>
               </tr>
@@ -508,7 +469,7 @@ export function CategoriesPage() {
 /* ---------------- Stok ---------------- */
 
 export function StockPage() {
-  const { db, currentUser, commit } = useStore()
+  const { db, adjustStockAction } = useStore()
   const [productId, setProductId] = useState('')
   const [changeQty, setChangeQty] = useState('')
   const [reason, setReason] = useState<'restock' | 'damaged' | 'lost' | 'correction'>('restock')
@@ -516,12 +477,10 @@ export function StockPage() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  const submit = () => {
-    if (!currentUser) return
+  const submit = async () => {
     setError(''); setSuccess('')
     try {
-      const next = adjustStock(db, currentUser, productId, Number(changeQty), reason, note)
-      commit(next)
+      await adjustStockAction(productId, Number(changeQty), reason, note)
       setSuccess('Penyesuaian stok tersimpan dan tercatat sebagai mutasi.')
       setChangeQty(''); setNote('')
     } catch (err) {
@@ -566,7 +525,7 @@ export function StockPage() {
             <input className={inputCls} value={note} onChange={(e) => setNote(e.target.value)} />
           </div>
         </div>
-        <button className={`${btnPrimary} mt-4`} onClick={submit} disabled={!productId}>
+        <button className={`${btnPrimary} mt-4`} onClick={() => void submit()} disabled={!productId}>
           Simpan Penyesuaian
         </button>
       </div>
@@ -608,34 +567,33 @@ export function StockPage() {
 /* ---------------- Pengguna ---------------- */
 
 export function UsersPage() {
-  const { db, currentUser, update, audit } = useStore()
+  const { db, currentUser, mode, createUser, updateUser } = useStore()
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'cashier' as Role })
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  const add = () => {
+  const add = async () => {
     setError(''); setSuccess('')
     if (!form.name.trim() || !form.email.trim() || !form.password)
       return setError('Nama, email, dan kata sandi wajib diisi')
     if (db.users.some((u) => u.email.toLowerCase() === form.email.trim().toLowerCase()))
       return setError('Email sudah dipakai akun lain')
-    const user: User = {
-      id: uid(), name: form.name.trim(), email: form.email.trim().toLowerCase(),
-      password: form.password, role: form.role, isActive: true,
-      createdAt: new Date().toISOString(),
+    try {
+      await createUser(form)
+      setForm({ name: '', email: '', password: '', role: 'cashier' })
+      setSuccess(`Pengguna ${form.name.trim()} ditambahkan.`)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menambah pengguna')
     }
-    update((next) => { next.users.push(user) })
-    audit('create_user', 'user', user.id, `Menambah pengguna ${user.name} (${user.role})`)
-    setForm({ name: '', email: '', password: '', role: 'cashier' })
-    setSuccess(`Pengguna ${user.name} ditambahkan.`)
   }
 
-  const patch = (user: User, changes: Partial<User>, detail: string) => {
-    update((next) => {
-      const target = next.users.find((u) => u.id === user.id)!
-      Object.assign(target, changes)
-    })
-    audit('update_user', 'user', user.id, detail)
+  const patch = async (user: User, changes: Partial<User>, detail: string) => {
+    setError('')
+    try {
+      await updateUser(user, { role: changes.role, isActive: changes.isActive }, detail)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal mengubah pengguna')
+    }
   }
 
   return (
@@ -643,6 +601,16 @@ export function UsersPage() {
       <PageTitle title="Pengguna Staf" subtitle="Akun administrator dan kasir. Akun nonaktif tidak dapat login." />
       <ErrorBox message={error} />
       <SuccessBox message={success} />
+      {mode === 'supabase' && (
+        <div className="mb-5 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">
+          <strong>Mode Supabase:</strong> akun staf baru dibuat di dashboard Supabase
+          (Authentication → Users → Add user), karena pembuatan akun memerlukan kunci
+          rahasia server. Akun baru otomatis muncul di daftar ini dengan peran Kasir;
+          ubah peran atau status aktifnya di tabel bawah. Langkah lengkap:
+          docs/SUPABASE-SETUP.md.
+        </div>
+      )}
+      {mode === 'demo' && (
       <div className={`${cardCls} mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5`}>
         <div><label className={labelCls}>Nama</label>
           <input className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
@@ -657,9 +625,10 @@ export function UsersPage() {
             <option value="admin">Administrator</option>
           </select></div>
         <div className="flex items-end">
-          <button className={btnPrimary} onClick={add}>+ Tambah Pengguna</button>
+          <button className={btnPrimary} onClick={() => void add()}>+ Tambah Pengguna</button>
         </div>
       </div>
+      )}
       <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
         <table className="w-full min-w-[680px] text-sm">
           <thead className="bg-gray-50 text-left text-gray-500">
@@ -674,7 +643,7 @@ export function UsersPage() {
                 <td className="px-4 py-3">{u.email}</td>
                 <td className="px-4 py-3">
                   <select className={inputCls} value={u.role} disabled={u.id === currentUser?.id}
-                    onChange={(e) => patch(u, { role: e.target.value as Role },
+                    onChange={(e) => void patch(u, { role: e.target.value as Role },
                       `Mengubah peran ${u.name} menjadi ${e.target.value}`)}>
                     <option value="cashier">Kasir</option>
                     <option value="admin">Administrator</option>
@@ -685,7 +654,7 @@ export function UsersPage() {
                 </td>
                 <td className="px-4 py-3">
                   <button className={btnSecondary} disabled={u.id === currentUser?.id}
-                    onClick={() => patch(u, { isActive: !u.isActive },
+                    onClick={() => void patch(u, { isActive: !u.isActive },
                       `${u.isActive ? 'Menonaktifkan' : 'Mengaktifkan'} pengguna ${u.name}`)}>
                     {u.isActive ? 'Nonaktifkan' : 'Aktifkan'}
                   </button>
@@ -696,8 +665,9 @@ export function UsersPage() {
         </table>
       </div>
       <p className="mt-3 text-xs text-gray-400">
-        Mode demo lokal menyimpan kata sandi apa adanya di peramban. Di Supabase, kata sandi
-        dikelola Supabase Auth dan tidak pernah disimpan seperti ini.
+        {mode === 'demo'
+          ? 'Mode demo lokal menyimpan kata sandi apa adanya di peramban. Jangan pakai untuk data toko sebenarnya.'
+          : 'Kata sandi dikelola Supabase Auth; aplikasi ini hanya mengubah peran dan status aktif pada tabel profiles.'}
       </p>
     </div>
   )
@@ -706,15 +676,20 @@ export function UsersPage() {
 /* ---------------- Pengaturan & Audit ---------------- */
 
 export function SettingsPage() {
-  const { db, update, audit, resetDemo } = useStore()
+  const { db, mode, saveSettings, resetDemo } = useStore()
   const [form, setForm] = useState(db.settings)
   const [success, setSuccess] = useState('')
   const [confirmReset, setConfirmReset] = useState(false)
 
-  const save = () => {
-    update((next) => { next.settings = { ...form } })
-    audit('update_settings', 'store_settings', 'settings', 'Mengubah pengaturan toko')
-    setSuccess('Pengaturan toko tersimpan dan langsung tampil di katalog publik.')
+  const [error, setError] = useState('')
+  const save = async () => {
+    setError(''); setSuccess('')
+    try {
+      await saveSettings(form)
+      setSuccess('Pengaturan toko tersimpan dan langsung tampil di katalog publik.')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menyimpan pengaturan')
+    }
   }
 
   const onLogo = async (files: FileList | null) => {
@@ -726,6 +701,7 @@ export function SettingsPage() {
   return (
     <div className="max-w-2xl">
       <PageTitle title="Pengaturan Toko" subtitle="Profil toko yang tampil di katalog publik." />
+      <ErrorBox message={error} />
       <SuccessBox message={success} />
       <div className={cardCls}>
         <div className="grid gap-4">
@@ -748,9 +724,10 @@ export function SettingsPage() {
               onChange={(e) => onLogo(e.target.files)} />
           </div>
         </div>
-        <button className={`${btnPrimary} mt-5`} onClick={save}>Simpan Pengaturan</button>
+        <button className={`${btnPrimary} mt-5`} onClick={() => void save()}>Simpan Pengaturan</button>
       </div>
 
+      {mode === 'demo' && (
       <div className={`${cardCls} mt-5 border-red-200`}>
         <h2 className="font-semibold text-gray-900">Reset Data Demo</h2>
         <p className="mt-1 text-sm text-gray-500">
@@ -760,6 +737,7 @@ export function SettingsPage() {
           Reset Data Demo
         </button>
       </div>
+      )}
       <ConfirmDialog open={confirmReset} title="Reset data demo?"
         message="Seluruh data lokal (produk, transaksi, pengguna, pengaturan) dikembalikan ke data contoh awal dan Anda akan logout."
         confirmLabel="Ya, Reset" onCancel={() => setConfirmReset(false)}

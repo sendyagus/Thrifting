@@ -339,20 +339,24 @@ export function AboutPage() {
 }
 
 export function LoginPage() {
-  const { login } = useStore()
+  const { login, mode } = useStore()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    setBusy(true)
     try {
-      const user = login(email, password)
+      const user = await login(email, password)
       navigate(user.role === 'admin' ? '/admin' : '/kasir')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login gagal')
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -371,12 +375,22 @@ export function LoginPage() {
         <label className={`${labelCls} mt-4`} htmlFor="password">Kata sandi</label>
         <input id="password" type="password" required className={inputCls} value={password}
           onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
-        <button type="submit" className={`${btnPrimary} mt-5 w-full`}>Masuk</button>
-        <div className="mt-5 rounded-lg bg-gray-50 px-4 py-3 text-xs leading-relaxed text-gray-500">
-          <strong>Akun demo:</strong><br />
-          Administrator: admin@thriftloop.id / admin123<br />
-          Kasir: kasir@thriftloop.id / kasir123
-        </div>
+        <button type="submit" disabled={busy} className={`${btnPrimary} mt-5 w-full`}>
+          {busy ? 'Memeriksa…' : 'Masuk'}
+        </button>
+        {mode === 'demo' ? (
+          <div className="mt-5 rounded-lg bg-gray-50 px-4 py-3 text-xs leading-relaxed text-gray-500">
+            <strong>Mode Demo — akun contoh:</strong><br />
+            Administrator: admin@thriftloop.id / admin123<br />
+            Kasir: kasir@thriftloop.id / kasir123
+          </div>
+        ) : (
+          <div className="mt-5 rounded-lg bg-brand-50 px-4 py-3 text-xs leading-relaxed text-brand-800">
+            <strong>Terhubung Supabase.</strong> Masuk dengan akun staf yang dibuat
+            administrator di dashboard Supabase (Authentication → Users).
+            Akun demo lokal tidak berlaku di mode ini.
+          </div>
+        )}
       </form>
     </div>
   )

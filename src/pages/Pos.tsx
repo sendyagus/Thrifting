@@ -2,7 +2,6 @@ import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../store/store'
 import { PAYMENT_LABEL, type PaymentMethod, type Transaction } from '../types'
-import { cancelSale, createSale } from '../lib/core'
 import { rupiah, tanggalWaktu, uid } from '../lib/format'
 import {
   Badge, ConfirmDialog, EmptyState, ErrorBox, PageTitle, SuccessBox,
@@ -12,7 +11,7 @@ import {
 interface CartLine { productId: string; quantity: number }
 
 export function PosPage() {
-  const { db, currentUser, commit } = useStore()
+  const { db, currentUser, createSaleAction } = useStore()
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const [cart, setCart] = useState<CartLine[]>([])
@@ -73,7 +72,7 @@ export function PosPage() {
       : prev.map((l) => l.productId === productId ? { ...l, quantity: qty } : l))
   }
 
-  const save = () => {
+  const save = async () => {
     if (!currentUser || saving) return
     setError('')
     if (discountMode === 'percent' && (Number(discountValue) || 0) > maxDiscountPercent) {
@@ -82,15 +81,14 @@ export function PosPage() {
     }
     setSaving(true)
     try {
-      const result = createSale(db, currentUser, {
+      const transaction = await createSaleAction({
         items: cart,
         discountAmount,
         paymentMethod: method,
         amountPaid: paid,
         idempotencyKey: idempotencyRef.current,
       })
-      commit(result.db)
-      navigate(`/transaksi/${result.transaction.code}`)
+      navigate(`/transaksi/${transaction.code}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Gagal menyimpan transaksi')
       setSaving(false)
@@ -208,7 +206,7 @@ export function PosPage() {
               </div>
             )}
             <button className={`${btnPrimary} w-full py-3 text-base`} disabled={cart.length === 0 || saving}
-              onClick={save}>
+              onClick={() => void save()}>
               {saving ? 'Menyimpan…' : 'Simpan Transaksi'}
             </button>
           </div>
@@ -338,7 +336,7 @@ export function Receipt({ transaction, storeName }: { transaction: Transaction; 
 
 export function TransactionDetailPage() {
   const { code } = useParams()
-  const { db, currentUser, commit } = useStore()
+  const { db, currentUser, cancelSaleAction } = useStore()
   const [reason, setReason] = useState('')
   const [confirmCancel, setConfirmCancel] = useState(false)
   const [error, setError] = useState('')
@@ -355,11 +353,11 @@ export function TransactionDetailPage() {
     )
   }
 
-  const doCancel = () => {
+  const doCancel = async () => {
     if (!currentUser) return
     setError(''); setSuccess('')
     try {
-      commit(cancelSale(db, currentUser, t.id, reason))
+      await cancelSaleAction(t.id, reason)
       setConfirmCancel(false)
       setSuccess('Transaksi dibatalkan, stok dikembalikan, dan tercatat di mutasi serta log audit.')
     } catch (err) {
@@ -410,7 +408,7 @@ export function TransactionDetailPage() {
       )}
       <ConfirmDialog open={confirmCancel} title="Batalkan transaksi ini?"
         message={`Transaksi ${t.code} senilai ${rupiah(t.total)} akan dibatalkan dan stok dikembalikan. Tindakan ini tercatat di log audit.`}
-        confirmLabel="Ya, Batalkan" onCancel={() => setConfirmCancel(false)} onConfirm={doCancel} />
+        confirmLabel="Ya, Batalkan" onCancel={() => setConfirmCancel(false)} onConfirm={() => void doCancel()} />
     </div>
   )
 }
