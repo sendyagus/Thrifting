@@ -106,8 +106,8 @@ export function PosPage() {
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {results.map((p) => (
               <button key={p.id} onClick={() => addToCart(p.id)}
-                className="overflow-hidden rounded-2xl border border-gray-200 bg-white text-left shadow-sm transition hover:border-brand-400 hover:shadow">
-                <img src={primaryImage(p)} alt={p.name} className="aspect-[4/3] w-full object-cover" />
+                className="overflow-hidden border-2 border-ink bg-cream text-left shadow-hard-xs transition hover:-translate-y-0.5 hover:shadow-hard-sm">
+                <img src={primaryImage(p)} alt={p.name} className="aspect-[4/3] w-full border-b-2 border-ink object-cover" />
                 <div className="p-3">
                   <p className="text-xs text-gray-400">{p.sku} · Ukuran {p.size}</p>
                   <p className="line-clamp-2 text-sm font-semibold text-gray-900">{p.name}</p>
@@ -125,7 +125,7 @@ export function PosPage() {
         </section>
 
         <section className={`${cardCls} h-fit lg:col-span-2`}>
-          <h2 className="font-semibold text-gray-900">Keranjang</h2>
+          <h2 className="font-display text-lg uppercase text-ink">Keranjang</h2>
           {lines.length === 0 ? (
             <p className="mt-3 text-sm text-gray-500">Klik produk di sebelah kiri untuk menambahkannya.</p>
           ) : (
@@ -142,7 +142,7 @@ export function PosPage() {
                   <div className="mt-2 flex items-center gap-2">
                     <button className={btnSecondary} onClick={() => setQty(product.id, quantity - 1)}>−</button>
                     <input type="number" min={0} max={product.stock} value={quantity}
-                      className="w-16 rounded-lg border border-gray-300 px-2 py-1 text-center text-sm"
+                      className="w-16 border-2 border-ink bg-cream px-2 py-2 text-center text-sm font-bold"
                       onChange={(e) => setQty(product.id, Number(e.target.value))} />
                     <button className={btnSecondary} onClick={() => setQty(product.id, quantity + 1)}>+</button>
                     <span className="text-xs text-gray-400">stok {product.stock}</span>
@@ -164,7 +164,7 @@ export function PosPage() {
                 <div className="flex">
                   <input type="number" min={0} className={inputCls} value={discountValue}
                     onChange={(e) => setDiscountValue(e.target.value)} />
-                  <select className="ml-2 rounded-lg border border-gray-300 px-2 text-sm"
+                  <select className="ml-2 border-2 border-ink bg-cream px-2 text-sm font-bold"
                     value={discountMode}
                     onChange={(e) => setDiscountMode(e.target.value as 'percent' | 'amount')}>
                     <option value="percent">%</option>
@@ -195,7 +195,7 @@ export function PosPage() {
             )}
             <div className="flex items-end justify-between">
               <span className="text-sm text-gray-500">Total bayar</span>
-              <span className="text-2xl font-extrabold text-gray-900">{rupiah(total)}</span>
+              <span className="font-grotesk text-3xl font-bold tabular-nums text-burnt">{rupiah(total)}</span>
             </div>
             {method === 'cash' && cart.length > 0 && (
               <div className="flex justify-between text-sm">
@@ -254,9 +254,9 @@ export function TransactionsPage() {
         </select>
       </div>
       {visible.length === 0 ? <EmptyState message="Tidak ada transaksi yang cocok." /> : (
-        <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-x-auto border-2 border-ink bg-cream shadow-hard-sm">
           <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-gray-50 text-left text-gray-500">
+            <thead className="bg-paper text-left">
               <tr><th className="px-4 py-3">Kode</th><th className="px-4 py-3">Waktu</th>
                 <th className="px-4 py-3">Kasir</th><th className="px-4 py-3">Item</th>
                 <th className="px-4 py-3">Metode</th><th className="px-4 py-3">Total</th>
@@ -292,7 +292,7 @@ export function TransactionsPage() {
 export function Receipt({ transaction, storeName }: { transaction: Transaction; storeName: string }) {
   const t = transaction
   return (
-    <div id="struk" className="mx-auto max-w-sm rounded-2xl border border-gray-200 bg-white p-5 font-mono text-sm shadow-sm">
+    <div id="struk" className="mx-auto max-w-sm border-2 border-ink bg-white p-5 font-mono text-sm shadow-hard-sm">
       <div className="text-center">
         <p className="text-base font-bold">{storeName}</p>
         <p className="text-xs text-gray-500">{t.code}</p>
@@ -375,13 +375,13 @@ export function TransactionDetailPage() {
             <div className="flex gap-2">
               <Link to="/transaksi" className={btnSecondary}>Riwayat</Link>
               <Link to="/kasir" className={btnSecondary}>Transaksi Baru</Link>
-              <button className={btnPrimary} onClick={() => window.print()}>🖨️ Cetak Struk</button>
+              <button className={btnPrimary} onClick={() => window.print()}>Cetak Struk</button>
             </div>
           } />
         <ErrorBox message={error} />
         <SuccessBox message={success} />
         {t.status === 'cancelled' && (
-          <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 border-2 border-ink bg-red-100 px-4 py-3 text-sm text-red-700">
             Dibatalkan oleh {t.cancelledByName} pada {t.cancelledAt ? tanggalWaktu(t.cancelledAt) : '-'}.
             Alasan: {t.cancelReason}
           </div>

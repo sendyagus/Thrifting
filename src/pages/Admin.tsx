@@ -205,9 +205,9 @@ export function ProductsPage() {
       </div>
 
       {list.length === 0 ? <EmptyState message="Tidak ada produk yang cocok." /> : (
-        <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-x-auto border-2 border-ink bg-cream shadow-hard-sm">
           <table className="w-full min-w-[760px] text-sm">
-            <thead className="bg-gray-50 text-left text-gray-500">
+            <thead className="bg-paper text-left">
               <tr>
                 <th className="px-4 py-3">Produk</th><th className="px-4 py-3">Kategori</th>
                 <th className="px-4 py-3">Ukuran/Kondisi</th><th className="px-4 py-3">Harga</th>
@@ -220,7 +220,7 @@ export function ProductsPage() {
                 <tr key={p.id}>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <img src={primaryImage(p)} alt={p.name} className="h-12 w-10 rounded-lg object-cover" />
+                      <img src={primaryImage(p)} alt={p.name} className="h-12 w-10 border-2 border-ink object-cover" />
                       <div><p className="font-medium text-gray-900">{p.name}</p>
                         <p className="text-xs text-gray-400">{p.sku}{p.brand ? ` · ${p.brand}` : ''}</p></div>
                     </div>
@@ -334,7 +334,7 @@ export function ProductsPage() {
                   <div className="mt-3 flex flex-wrap gap-3">
                     {form.images.map((img) => (
                       <div key={img.id} className="w-24">
-                        <img src={img.url} alt="Foto produk" className="h-28 w-24 rounded-lg object-cover" />
+                        <img src={img.url} alt="Foto produk" className="h-28 w-24 border-2 border-ink object-cover" />
                         <div className="mt-1 flex flex-col gap-1 text-xs">
                           <button type="button" className={img.isPrimary ? 'font-bold text-brand-700' : 'text-gray-500 hover:underline'}
                             onClick={() => set({
@@ -428,9 +428,9 @@ export function CategoriesPage() {
           onKeyDown={(e) => e.key === 'Enter' && void add()} />
         <button className={btnPrimary} onClick={() => void add()}>+ Tambah Kategori</button>
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-x-auto border-2 border-ink bg-cream shadow-hard-sm">
         <table className="w-full min-w-[560px] text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
+          <thead className="bg-paper text-left">
             <tr><th className="px-4 py-3">Urutan</th><th className="px-4 py-3">Kategori</th>
               <th className="px-4 py-3">Produk</th><th className="px-4 py-3">Status</th>
               <th className="px-4 py-3">Aksi</th></tr>
@@ -532,9 +532,9 @@ export function StockPage() {
 
       <h2 className="mb-3 font-semibold text-gray-900">Riwayat Mutasi</h2>
       {db.movements.length === 0 ? <EmptyState message="Belum ada mutasi stok." /> : (
-        <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-x-auto border-2 border-ink bg-cream shadow-hard-sm">
           <table className="w-full min-w-[760px] text-sm">
-            <thead className="bg-gray-50 text-left text-gray-500">
+            <thead className="bg-paper text-left">
               <tr><th className="px-4 py-3">Waktu</th><th className="px-4 py-3">Produk</th>
                 <th className="px-4 py-3">Perubahan</th><th className="px-4 py-3">Stok</th>
                 <th className="px-4 py-3">Alasan</th><th className="px-4 py-3">Pelaku</th></tr>
@@ -602,7 +602,7 @@ export function UsersPage() {
       <ErrorBox message={error} />
       <SuccessBox message={success} />
       {mode === 'supabase' && (
-        <div className="mb-5 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">
+        <div className="mb-5 border-2 border-ink bg-brand-100 px-4 py-3 text-sm text-brand-800">
           <strong>Mode Supabase:</strong> akun staf baru dibuat di dashboard Supabase
           (Authentication → Users → Add user), karena pembuatan akun memerlukan kunci
           rahasia server. Akun baru otomatis muncul di daftar ini dengan peran Kasir;
@@ -629,9 +629,9 @@ export function UsersPage() {
         </div>
       </div>
       )}
-      <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-x-auto border-2 border-ink bg-cream shadow-hard-sm">
         <table className="w-full min-w-[680px] text-sm">
-          <thead className="bg-gray-50 text-left text-gray-500">
+          <thead className="bg-paper text-left">
             <tr><th className="px-4 py-3">Nama</th><th className="px-4 py-3">Email</th>
               <th className="px-4 py-3">Peran</th><th className="px-4 py-3">Status</th>
               <th className="px-4 py-3">Aksi</th></tr>
@@ -719,7 +719,7 @@ export function SettingsPage() {
               onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })} /></div>
           <div>
             <label className={labelCls}>Logo toko</label>
-            {form.logoUrl && <img src={form.logoUrl} alt="Logo toko" className="mb-2 h-16 w-16 rounded-xl object-cover" />}
+            {form.logoUrl && <img src={form.logoUrl} alt="Logo toko" className="mb-2 h-16 w-16 border-2 border-ink object-cover" />}
             <input type="file" accept="image/jpeg,image/png,image/webp" className="text-sm"
               onChange={(e) => onLogo(e.target.files)} />
           </div>
@@ -760,9 +760,9 @@ export function AuditPage() {
       <input className={`${inputCls} mb-4 max-w-sm`} placeholder="Cari pelaku, aksi, atau keterangan…"
         value={query} onChange={(e) => setQuery(e.target.value)} />
       {list.length === 0 ? <EmptyState message="Belum ada catatan audit." /> : (
-        <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-x-auto border-2 border-ink bg-cream shadow-hard-sm">
           <table className="w-full min-w-[680px] text-sm">
-            <thead className="bg-gray-50 text-left text-gray-500">
+            <thead className="bg-paper text-left">
               <tr><th className="px-4 py-3">Waktu</th><th className="px-4 py-3">Pelaku</th>
                 <th className="px-4 py-3">Aksi</th><th className="px-4 py-3">Keterangan</th></tr>
             </thead>

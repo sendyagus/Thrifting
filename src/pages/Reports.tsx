@@ -78,7 +78,7 @@ export function ReportsPage() {
   return (
     <div>
       <PageTitle title="Laporan" subtitle="Penjualan dan persediaan. Transaksi dibatalkan tidak dihitung."
-        action={<button className={btnPrimary} onClick={exportCsv}>⬇ Ekspor CSV</button>} />
+        action={<button className={btnPrimary} onClick={exportCsv}>Ekspor CSV</button>} />
 
       <div className={`${cardCls} mb-5 flex flex-wrap items-end gap-3`}>
         <div>
@@ -129,8 +129,8 @@ export function ReportsPage() {
               {report.daily.map((d) => (
                 <div key={d.date} className="flex items-center gap-3 text-sm">
                   <span className="w-24 shrink-0 text-gray-500">{d.date}</span>
-                  <div className="h-4 flex-1 rounded bg-gray-100">
-                    <div className="h-4 rounded bg-brand-500"
+                  <div className="h-4 flex-1 border-[1.5px] border-ink bg-paper">
+                    <div className="h-full bg-burnt"
                       style={{ width: `${Math.round(d.total / maxDaily * 100)}%` }} />
                   </div>
                   <span className="w-28 shrink-0 text-right font-medium">{rupiah(d.total)}</span>

@@ -2,9 +2,154 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --paper: #f4efe6;
+  --ink: #16130e;
+  --burnt: #d9481c;
+  --moss: #4c6440;
+  --mustard: #e3a008;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  background: var(--paper);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--burnt);
+  color: #fbf7ee;
+}
+
+:focus-visible {
+  outline: 3px solid var(--burnt);
+  outline-offset: 2px;
+}
+
+/* Tekstur kertas halus: titik-titik sangat samar, bukan gradasi. */
+.paper-grain {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(22, 19, 14, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.ink-grain {
+  background-color: var(--ink);
+  background-image: radial-gradient(rgba(244, 239, 230, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Garis jahitan: putus-putus seperti jahitan di label pakaian. */
+.stitch-x {
+  background-image: linear-gradient(to right, currentColor 55%, transparent 45%);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+
+.stitch-border {
+  border: 2px dashed rgba(22, 19, 14, 0.55);
+}
+
+/* Stempel cap toko. */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  border: 3px solid currentColor;
+  padding: 0.15rem 0.6rem;
+  font-family: 'Archivo Black', Archivo, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  mask-image: radial-gradient(rgba(0, 0, 0, 0.92) 60%, rgba(0, 0, 0, 0.75));
+}
+
+/* Label harga gantung dengan lubang tali di kiri. */
+.price-tag {
+  position: relative;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  padding-left: 1.6rem;
+}
+.price-tag::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  transform: translateY(-50%);
+}
+
+/* Marquee strip toko. */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Muncul halus saat halaman dimuat. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-1 { animation-delay: 0.06s; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.18s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Tabel staf: kepala kolom ala label, garis tegas, angka rata kanan bila perlu. */
+table thead th {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4e4433;
+  border-bottom: 2px solid var(--ink);
+}
+table tbody tr {
+  border-bottom: 1px solid #d8cdb4;
+}
+table tbody tr:hover {
+  background: #efe9db;
+}
+
+/* Tombol aksi di dalam tabel staf dibuat ringkas agar baris tetap ramping. */
+table td button {
+  min-height: 36px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+input[type='number'] {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Cetak struk: hanya #struk yang tampil (PRD KP-8). */
