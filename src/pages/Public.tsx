@@ -514,7 +514,7 @@ export function AboutPage() {
 }
 
 export function LoginPage() {
-  const { login, mode } = useStore()
+  const { login } = useStore()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -559,19 +559,6 @@ export function LoginPage() {
         <button type="submit" disabled={busy} className={`${btnPrimary} mt-6 w-full`}>
           {busy ? 'Memeriksa…' : 'Masuk →'}
         </button>
-        {mode === 'demo' ? (
-          <div className="stitch-border mt-6 bg-white/[0.07] px-4 py-3 text-xs font-semibold leading-relaxed text-frost">
-            <strong className="uppercase tracking-wide">Mode Demo — akun contoh:</strong><br />
-            Administrator: admin@thriftloop.id / admin123<br />
-            Kasir: kasir@thriftloop.id / kasir123
-          </div>
-        ) : (
-          <div className="stitch-border mt-6 border-brand-200 bg-brand-100 px-4 py-3 text-xs font-semibold leading-relaxed text-[#D1FAE5]">
-            <strong className="uppercase tracking-wide">Terhubung Supabase.</strong> Masuk dengan akun staf yang dibuat
-            administrator di dashboard Supabase (Authentication → Users).
-            Akun demo lokal tidak berlaku di mode ini.
-          </div>
-        )}
       </form>
     </div>
   )

@@ -31,22 +31,22 @@ npm test         # tes logika inti (penjualan, stok, diskon, pembatalan, laporan
 
 ## Dua mode: Demo lokal dan Supabase
 
-Aplikasi berjalan dalam salah satu dari dua mode, ditentukan `.env.local`,
-dan modenya selalu ditampilkan sebagai banner di atas halaman:
+Aplikasi berjalan dalam salah satu dari dua mode, ditentukan `.env.local`
+(mode tidak diumumkan di tampilan aplikasi):
 
 | Mode | Syarat | Data |
 |---|---|---|
-| **Mode Demo** (banner kuning) | `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` kosong | Data contoh di `localStorage` peramban |
-| **Terhubung Supabase** (banner hijau) | Keduanya terisi di `.env.local` | Database Supabase bersama semua perangkat |
+| **Mode Demo** | `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` kosong | Data contoh di `localStorage` peramban |
+| **Terhubung Supabase** | Keduanya terisi di `.env.local` | Database Supabase bersama semua perangkat |
 
 **Mode Demo** langsung jalan tanpa konfigurasi: 20 produk contoh, 6 kategori
 (Sepatu, Hoodie & Crewneck, Celana & Denim, Jaket, Kemeja, Aksesoris),
 transaksi beberapa hari terakhir, pengaturan toko contoh. Perubahan hanya
 ada di peramban itu dan dapat dikembalikan lewat menu
-**Pengaturan → Reset Data Demo**. Kata sandi akun demo tersimpan apa adanya
+**Pengaturan → Reset Data Awal**. Kata sandi akun demo tersimpan apa adanya
 di peramban — **jangan pakai mode ini untuk data toko sebenarnya**.
 
-Akun demo (hanya Mode Demo):
+Akun demo (hanya Mode Demo, tidak ditampilkan di aplikasi):
 
 | Peran | Email | Kata sandi |
 |---|---|---|

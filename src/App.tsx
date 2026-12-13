@@ -28,7 +28,7 @@ const navCls = ({ isActive }: { isActive: boolean }) =>
     : 'text-mist hover:bg-white/[0.07] hover:text-white'}`
 
 function Layout({ children }: { children: ReactNode }) {
-  const { db, currentUser, logout, mode, loading, loadError, refresh } = useStore()
+  const { db, currentUser, logout, loading, loadError, refresh } = useStore()
   const navigate = useNavigate()
 
   const doLogout = async () => {
@@ -96,16 +96,6 @@ function Layout({ children }: { children: ReactNode }) {
             )}
           </div>
         </div>
-        {mode === 'demo' ? (
-          <div className="border-t border-mustard/40 bg-mustard/90 px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-[#1A1405] backdrop-blur-md">
-            <strong>Mode Demo</strong> — data contoh tersimpan di peramban ini.
-            Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di .env.local untuk memakai Supabase.
-          </div>
-        ) : (
-          <div className="border-t border-aurora-emerald/40 bg-gradient-to-r from-[#0B3D26] via-[#0E5233] to-[#0B4A42] px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-[#D1FAE5] backdrop-blur-md">
-            <strong>Terhubung Supabase</strong> — data tersimpan di database Supabase.
-          </div>
-        )}
         {loadError && (
           <div role="alert" className="border-t border-red-200 bg-red-700/90 px-4 py-2 text-center text-xs font-bold text-white backdrop-blur-md">
             {loadError}{' '}

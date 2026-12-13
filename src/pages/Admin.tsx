@@ -603,11 +603,8 @@ export function UsersPage() {
       <SuccessBox message={success} />
       {mode === 'supabase' && (
         <div className="mb-5 rounded-2xl border border-brand-200 bg-brand-100 px-4 py-3 text-sm font-semibold text-brand-800 backdrop-blur-md">
-          <strong>Mode Supabase:</strong> akun staf baru dibuat di dashboard Supabase
-          (Authentication → Users → Add user), karena pembuatan akun memerlukan kunci
-          rahasia server. Akun baru otomatis muncul di daftar ini dengan peran Kasir;
-          ubah peran atau status aktifnya di tabel bawah. Langkah lengkap:
-          docs/SUPABASE-SETUP.md.
+          Akun staf baru dibuat oleh administrator. Di halaman ini peran dan
+          status aktif akun dapat diubah.
         </div>
       )}
       {mode === 'demo' && (
@@ -665,9 +662,8 @@ export function UsersPage() {
         </table>
       </div>
       <p className="mt-3 text-xs text-gray-400">
-        {mode === 'demo'
-          ? 'Mode demo lokal menyimpan kata sandi apa adanya di peramban. Jangan pakai untuk data toko sebenarnya.'
-          : 'Kata sandi dikelola Supabase Auth; aplikasi ini hanya mengubah peran dan status aktif pada tabel profiles.'}
+        Kata sandi setiap akun dikelola oleh administrator. Halaman ini hanya
+        mengubah peran dan status aktif akun.
       </p>
     </div>
   )
@@ -729,17 +725,17 @@ export function SettingsPage() {
 
       {mode === 'demo' && (
       <div className={`${cardCls} mt-5 border-red-200`}>
-        <h2 className="font-semibold text-gray-900">Reset Data Demo</h2>
+        <h2 className="font-semibold text-gray-900">Reset Data Awal</h2>
         <p className="mt-1 text-sm text-gray-500">
-          Mengembalikan seluruh data lokal ke data contoh awal. Semua perubahan demo akan hilang.
+          Mengembalikan seluruh data lokal ke data awal. Semua perubahan akan hilang.
         </p>
         <button className={`${btnDanger} mt-3`} onClick={() => setConfirmReset(true)}>
-          Reset Data Demo
+          Reset Data Awal
         </button>
       </div>
       )}
-      <ConfirmDialog open={confirmReset} title="Reset data demo?"
-        message="Seluruh data lokal (produk, transaksi, pengguna, pengaturan) dikembalikan ke data contoh awal dan Anda akan logout."
+      <ConfirmDialog open={confirmReset} title="Reset data awal?"
+        message="Seluruh data lokal (produk, transaksi, pengguna, pengaturan) dikembalikan ke data awal dan Anda akan logout."
         confirmLabel="Ya, Reset" onCancel={() => setConfirmReset(false)}
         onConfirm={() => resetDemo()} />
     </div>
