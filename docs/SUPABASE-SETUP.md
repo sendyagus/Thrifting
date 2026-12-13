@@ -46,7 +46,7 @@ Agar katalog langsung terlihat saat pertama dicoba:
 
 1. SQL Editor → **New query**.
 2. Salin isi `supabase/seed.sql`, tempel, klik **Run**.
-3. Hasilnya: 7 kategori, pengaturan toko contoh, dan 6 produk contoh
+3. Hasilnya: 7 kategori, pengaturan toko contoh, dan 24 produk dummy berfoto internet (Pexels)
    berlabel "(Contoh)". Produk contoh dapat diarsipkan dari menu Produk
    setelah data toko asli masuk. Berkas ini aman dijalankan ulang.
 

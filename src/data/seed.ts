@@ -30,10 +30,33 @@ const PRODUCTS: SeedProduct[] = [
   ['Cardigan Rajut Pastel', 'Sweater', 'No Brand', 'S', 'Pink', 'like_new', '', 80000, 35000, 1, '🧶', 320],
   ['Rok Plisket Panjang', 'Rok', 'H&M', 'M', 'Hitam', 'good', '', 60000, 25000, 1, '👗', 280],
   ['Blazer Formal Hitam', 'Jaket', 'Zara', 'M', 'Hitam', 'like_new', '', 175000, 90000, 1, '🧥', 230],
-  ['Kemeja Batik Lengan Panjang', 'Kemeja', 'Lokal', 'L', 'Cokelat', 'very_good', '', 85000, 40000, 1, '👔', 25],
+  ['Kemeja Biru Muda Lengan Panjang', 'Kemeja', 'Lokal', 'L', 'Cokelat', 'very_good', '', 85000, 40000, 1, '👔', 25],
   ['Celana Kulot Linen', 'Celana', 'Uniqlo', 'M', 'Beige', 'minor_defect', 'Kancing cadangan hilang, kancing utama utuh', 65000, 30000, 1, '👖', 60],
-  ['Kaos Band Tour 2018', 'Kaos', 'No Brand', 'M', 'Putih', 'good', '', 60000, 22000, 1, '👕', 150],
+  ['Kaos Polo Putih', 'Kaos', 'No Brand', 'M', 'Putih', 'good', '', 60000, 22000, 1, '👕', 150],
   ['Dress Satin Malam', 'Dress', 'Zara', 'S', 'Merah Marun', 'very_good', '', 140000, 70000, 1, '👗', 345],
+]
+
+// Foto dummy dari internet (images.pexels.com), sama dengan supabase/seed.sql.
+// Hanya untuk contoh; placeholder SVG dipakai bila URL kosong.
+const PHOTOS: string[] = [
+  'https://images.pexels.com/photos/7223488/pexels-photo-7223488.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/8460300/pexels-photo-8460300.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/30424490/pexels-photo-30424490/free-photo-of-lassige-mode-mit-urban-graphic-tees.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/8148576/pexels-photo-8148576.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/6764124/pexels-photo-6764124.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/9930081/pexels-photo-9930081.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/8991047/pexels-photo-8991047.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/16564658/pexels-photo-16564658/free-photo-of-woman-in-floral-pattern-dress.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/305533/pexels-photo-305533.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/6339973/pexels-photo-6339973.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/6995902/pexels-photo-6995902.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/11446751/pexels-photo-11446751.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/7391123/pexels-photo-7391123.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/8483676/pexels-photo-8483676.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/7447366/pexels-photo-7447366.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/11716436/pexels-photo-11716436.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/17984105/pexels-photo-17984105.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/1755428/pexels-photo-1755428.jpeg?auto=compress&cs=tinysrgb&w=800',
 ]
 
 export function buildSeed(): Database {
@@ -54,7 +77,7 @@ export function buildSeed(): Database {
       defectNotes: defect,
       description: `${name} kondisi ${condition === 'like_new' ? 'seperti baru' : 'terawat'}. Sudah dicuci dan siap pakai. Satu item unik, siapa cepat dia dapat.`,
       price, costPrice: cost, stock, status: 'available',
-      images: [{ id: `img-${i + 1}`, url: placeholderImage(emoji, hue, name), isPrimary: true }],
+      images: [{ id: `img-${i + 1}`, url: PHOTOS[i] || placeholderImage(emoji, hue, name), isPrimary: true }],
       createdBy: 'user-admin',
       createdAt: daysAgo(10 - (i % 7)).toISOString(),
       updatedAt: daysAgo(10 - (i % 7)).toISOString(),
