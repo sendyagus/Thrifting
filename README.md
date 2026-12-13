@@ -39,7 +39,8 @@ dan modenya selalu ditampilkan sebagai banner di atas halaman:
 | **Mode Demo** (banner kuning) | `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` kosong | Data contoh di `localStorage` peramban |
 | **Terhubung Supabase** (banner hijau) | Keduanya terisi di `.env.local` | Database Supabase bersama semua perangkat |
 
-**Mode Demo** langsung jalan tanpa konfigurasi: 18 produk contoh, kategori,
+**Mode Demo** langsung jalan tanpa konfigurasi: 20 produk contoh, 6 kategori
+(Sepatu, Hoodie & Crewneck, Celana & Denim, Jaket, Kemeja, Aksesoris),
 transaksi beberapa hari terakhir, pengaturan toko contoh. Perubahan hanya
 ada di peramban itu dan dapat dikembalikan lewat menu
 **Pengaturan → Reset Data Demo**. Kata sandi akun demo tersimpan apa adanya

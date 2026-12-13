@@ -46,9 +46,12 @@ Agar katalog langsung terlihat saat pertama dicoba:
 
 1. SQL Editor → **New query**.
 2. Salin isi `supabase/seed.sql`, tempel, klik **Run**.
-3. Hasilnya: 7 kategori, pengaturan toko contoh, dan 24 produk dummy berfoto internet (Pexels)
-   berlabel "(Contoh)". Produk contoh dapat diarsipkan dari menu Produk
-   setelah data toko asli masuk. Berkas ini aman dijalankan ulang.
+3. Hasilnya: 6 kategori final (Sepatu, Hoodie & Crewneck, Celana & Denim,
+   Jaket, Kemeja, Aksesoris), pengaturan toko contoh, dan 26 produk dummy
+   berfoto internet (Pexels) berlabel "(Contoh)". Produk contoh dapat
+   diarsipkan dari menu Produk setelah data toko asli masuk. Berkas ini aman
+   dijalankan ulang; bila seed versi lama sudah pernah dijalankan, produk
+   dummy lama dipetakan ke kategori final dan dummy dress/rok dihapus.
 
 ## Langkah 4 — Buat akun administrator dan kasir
 
